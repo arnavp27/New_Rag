@@ -1,0 +1,1884 @@
+2025-09-17 18:34:01,342 - datasets - INFO - TensorFlow version 2.20.0 available.
+2025-09-17 18:34:05,831 - tensorflow - WARNING - From C:\db\.venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-09-17 18:34:06,424 - pipeline.rag_pipeline - INFO - RAG Pipeline orchestrator initialized
+2025-09-17 18:34:06,424 - pipeline.rag_pipeline - INFO - Initializing RAG Pipeline components...
+2025-09-17 18:34:06,424 - data.weaviate_setup - INFO - Connecting to Weaviate at http://localhost:8080
+2025-09-17 18:34:07,319 - data.weaviate_setup - INFO - Successfully connected to Weaviate
+2025-09-17 18:34:07,319 - pipeline.rag_pipeline - INFO - Weaviate initialized successfully
+2025-09-17 18:34:07,319 - models.gemini_client - INFO - Initialized Gemini client with model: gemini-1.5-flash
+2025-09-17 18:34:07,319 - pipeline.rag_pipeline - INFO - Gemini initialized successfully
+2025-09-17 18:34:07,319 - models.embedder - INFO - Attempting to initialize Sentence Transformers embedder...
+2025-09-17 18:34:07,404 - models.embedder - INFO - Using device: cuda
+2025-09-17 18:34:07,404 - models.embedder - INFO - Loading embedding model: Qwen/Qwen3-Embedding-0.6B
+2025-09-17 18:34:07,405 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2025-09-17 18:34:27,884 - sentence_transformers.SentenceTransformer - INFO - 1 prompt is loaded, with the key: query
+2025-09-17 18:34:28,532 - models.embedder - INFO - Model loaded successfully - Dimension: 1024, Device: cuda, Max sequence length: 32768
+2025-09-17 18:34:28,687 - models.embedder - INFO - Generated embeddings for 3 queries
+2025-09-17 18:34:28,689 - models.embedder - INFO - Embedding tests passed successfully
+2025-09-17 18:34:28,689 - models.embedder - INFO - Sentence Transformers embedder initialized successfully
+2025-09-17 18:34:28,689 - pipeline.rag_pipeline - INFO - Embedder initialized successfully
+2025-09-17 18:34:28,689 - models.reranker - INFO - Attempting to initialize MiniLM Reranker...
+2025-09-17 18:34:28,690 - models.reranker - INFO - Initializing MiniLM Reranker on device: cuda
+2025-09-17 18:34:28,690 - models.reranker - INFO - Loading reranker model: cross-encoder/ms-marco-MiniLM-L-6-v2
+2025-09-17 18:34:28,690 - sentence_transformers.cross_encoder.util - WARNING - The CrossEncoder `model_name` argument was renamed and is now deprecated, please use `model_name_or_path` instead.
+2025-09-17 18:34:32,117 - models.reranker - INFO - Reranker loaded successfully - Device: cuda, Max length: 512, Batch size: 16
+2025-09-17 18:34:32,166 - models.reranker - INFO - Reranked 3 candidates in 47.9ms (batch_size=3)
+2025-09-17 18:34:32,167 - models.reranker - INFO - Reranking test passed - 3 candidates reranked in 48.9ms
+2025-09-17 18:34:32,167 - models.reranker - INFO - MiniLM Reranker initialized successfully
+2025-09-17 18:34:32,167 - pipeline.rag_pipeline - INFO - Reranker initialized successfully
+2025-09-17 18:34:32,169 - models.embedder - INFO - Attempting to initialize Sentence Transformers embedder...
+2025-09-17 18:34:32,169 - models.embedder - INFO - Using device: cuda
+2025-09-17 18:34:32,169 - models.embedder - INFO - Loading embedding model: Qwen/Qwen3-Embedding-0.6B
+2025-09-17 18:34:32,172 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2025-09-17 18:34:40,228 - sentence_transformers.SentenceTransformer - INFO - 1 prompt is loaded, with the key: query
+2025-09-17 18:34:40,276 - models.embedder - INFO - Model loaded successfully - Dimension: 1024, Device: cuda, Max sequence length: 32768
+2025-09-17 18:34:40,366 - models.embedder - INFO - Generated embeddings for 3 queries
+2025-09-17 18:34:40,366 - models.embedder - INFO - Embedding tests passed successfully
+2025-09-17 18:34:40,366 - models.embedder - INFO - Sentence Transformers embedder initialized successfully
+2025-09-17 18:34:40,368 - retrieval.retriever - INFO - Hybrid retrieval system initialized
+2025-09-17 18:34:40,368 - pipeline.rag_pipeline - INFO - Retriever initialized successfully
+2025-09-17 18:34:40,368 - pipeline.rag_pipeline - INFO - RAG Pipeline fully initialized and ready
+2025-09-17 18:34:50,320 - models.gemini_client - INFO - Filter extraction - Query: 'Who is MK Stalin ?...' Raw: {} Validated: {}
+2025-09-17 18:34:50,321 - retrieval.filter_manager - INFO - Updated filters - Query: 'Who is MK Stalin ?...' Active filters: {}
+2025-09-17 18:34:50,840 - retrieval.retriever - INFO - Retrieved 10 results for query 'Who is MK Stalin ?...' in 1468.7ms
+2025-09-17 18:34:52,796 - pipeline.rag_pipeline - INFO - RAG query completed - Query: 'Who is MK Stalin ?...' Results: 5 Time: 3428.4ms
+2025-09-17 18:37:01,324 - models.gemini_client - ERROR - Attempt 1 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 56
+}
+]
+2025-09-17 18:37:01,325 - models.gemini_client - INFO - Retrying in 1 seconds...
+2025-09-17 18:37:02,423 - models.gemini_client - ERROR - Attempt 2 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 55
+}
+]
+2025-09-17 18:37:02,424 - models.gemini_client - INFO - Retrying in 2 seconds...
+2025-09-17 18:37:02,779 - models.gemini_client - ERROR - Attempt 3 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 54
+}
+]
+2025-09-17 18:37:02,780 - models.gemini_client - ERROR - All retry attempts failed
+2025-09-17 18:37:02,781 - models.gemini_client - ERROR - No response from Gemini for filter extraction
+2025-09-17 18:37:02,781 - retrieval.filter_manager - INFO - Updated filters - Query: 'cls...' Active filters: {}
+2025-09-17 18:37:03,071 - retrieval.retriever - INFO - Retrieved 0 results for query 'cls...' in 2270.9ms
+2025-09-17 18:37:03,968 - models.gemini_client - ERROR - Attempt 1 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 53
+}
+]
+2025-09-17 18:37:03,970 - models.gemini_client - INFO - Retrying in 1 seconds...
+2025-09-17 18:37:04,525 - models.gemini_client - ERROR - Attempt 2 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 53
+}
+]
+2025-09-17 18:37:04,526 - models.gemini_client - INFO - Retrying in 2 seconds...
+2025-09-17 18:37:05,370 - models.gemini_client - ERROR - Attempt 3 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 52
+}
+]
+2025-09-17 18:37:05,371 - models.gemini_client - ERROR - All retry attempts failed
+2025-09-17 18:37:05,371 - pipeline.rag_pipeline - INFO - RAG query completed - Query: 'cls...' Results: 0 Time: 4571.5ms
+2025-09-17 18:37:09,806 - models.gemini_client - ERROR - Attempt 1 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 48
+}
+]
+2025-09-17 18:37:09,808 - models.gemini_client - INFO - Retrying in 1 seconds...
+2025-09-17 18:37:10,843 - models.gemini_client - ERROR - Attempt 2 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 46
+}
+]
+2025-09-17 18:37:10,844 - models.gemini_client - INFO - Retrying in 2 seconds...
+2025-09-17 18:37:11,239 - models.gemini_client - ERROR - Attempt 3 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 46
+}
+]
+2025-09-17 18:37:11,240 - models.gemini_client - ERROR - All retry attempts failed
+2025-09-17 18:37:11,240 - models.gemini_client - ERROR - No response from Gemini for filter extraction
+2025-09-17 18:37:11,240 - retrieval.filter_manager - INFO - Updated filters - Query: 'Who is MK Stalin ?...' Active filters: {}
+2025-09-17 18:37:12,245 - models.gemini_client - ERROR - Attempt 1 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 45
+}
+]
+2025-09-17 18:37:12,245 - models.gemini_client - INFO - Retrying in 1 seconds...
+2025-09-17 18:37:12,673 - models.gemini_client - ERROR - Attempt 2 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 45
+}
+]
+2025-09-17 18:37:12,674 - models.gemini_client - INFO - Retrying in 2 seconds...
+2025-09-17 18:37:13,698 - models.gemini_client - ERROR - Attempt 3 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 44
+}
+]
+2025-09-17 18:37:13,698 - models.gemini_client - ERROR - All retry attempts failed
+2025-09-17 18:37:13,699 - pipeline.rag_pipeline - INFO - RAG query completed - Query: 'Who is MK Stalin ?...' Results: 5 Time: 4279.5ms
+2025-09-17 18:37:41,140 - models.gemini_client - ERROR - Attempt 1 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 16
+}
+]
+2025-09-17 18:37:41,142 - models.gemini_client - INFO - Retrying in 1 seconds...
+2025-09-17 18:37:42,266 - models.gemini_client - ERROR - Attempt 2 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 15
+}
+]
+2025-09-17 18:37:42,267 - models.gemini_client - INFO - Retrying in 2 seconds...
+2025-09-17 18:37:42,678 - models.gemini_client - ERROR - Attempt 3 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 15
+}
+]
+2025-09-17 18:37:42,679 - models.gemini_client - ERROR - All retry attempts failed
+2025-09-17 18:37:42,679 - models.gemini_client - ERROR - No response from Gemini for filter extraction
+2025-09-17 18:37:42,680 - retrieval.filter_manager - INFO - Updated filters - Query: 'python main.py...' Active filters: {}
+2025-09-17 18:37:43,121 - retrieval.retriever - INFO - Retrieved 10 results for query 'python main.py...' in 2392.0ms
+2025-09-17 18:37:43,701 - models.gemini_client - ERROR - Attempt 1 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 14
+}
+]
+2025-09-17 18:37:43,702 - models.gemini_client - INFO - Retrying in 1 seconds...
+2025-09-17 18:37:44,520 - models.gemini_client - ERROR - Attempt 2 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 13
+}
+]
+2025-09-17 18:37:44,520 - models.gemini_client - INFO - Retrying in 2 seconds...
+2025-09-17 18:37:45,128 - models.gemini_client - ERROR - Attempt 3 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 12
+}
+]
+2025-09-17 18:37:45,129 - models.gemini_client - ERROR - All retry attempts failed
+2025-09-17 18:37:45,129 - pipeline.rag_pipeline - INFO - RAG query completed - Query: 'python main.py...' Results: 5 Time: 4400.2ms
+2025-09-17 18:38:14,924 - datasets - INFO - TensorFlow version 2.20.0 available.
+2025-09-17 18:38:19,114 - tensorflow - WARNING - From C:\db\.venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-09-17 18:38:20,592 - pipeline.rag_pipeline - INFO - RAG Pipeline orchestrator initialized
+2025-09-17 18:38:20,593 - pipeline.rag_pipeline - INFO - Initializing RAG Pipeline components...
+2025-09-17 18:38:20,593 - data.weaviate_setup - INFO - Connecting to Weaviate at http://localhost:8080
+2025-09-17 18:38:22,111 - data.weaviate_setup - INFO - Successfully connected to Weaviate
+2025-09-17 18:38:22,111 - pipeline.rag_pipeline - INFO - Weaviate initialized successfully
+2025-09-17 18:38:22,111 - models.gemini_client - INFO - Initialized Gemini client with model: gemini-1.5-flash
+2025-09-17 18:38:22,112 - pipeline.rag_pipeline - INFO - Gemini initialized successfully
+2025-09-17 18:38:22,112 - models.embedder - INFO - Attempting to initialize Sentence Transformers embedder...
+2025-09-17 18:38:22,201 - models.embedder - INFO - Using device: cuda
+2025-09-17 18:38:22,201 - models.embedder - INFO - Loading embedding model: Qwen/Qwen3-Embedding-0.6B
+2025-09-17 18:38:22,206 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2025-09-17 18:38:32,098 - sentence_transformers.SentenceTransformer - INFO - 1 prompt is loaded, with the key: query
+2025-09-17 18:38:33,114 - models.embedder - INFO - Model loaded successfully - Dimension: 1024, Device: cuda, Max sequence length: 32768
+2025-09-17 18:38:33,361 - models.embedder - INFO - Generated embeddings for 3 queries
+2025-09-17 18:38:33,361 - models.embedder - INFO - Embedding tests passed successfully
+2025-09-17 18:38:33,361 - models.embedder - INFO - Sentence Transformers embedder initialized successfully
+2025-09-17 18:38:33,361 - pipeline.rag_pipeline - INFO - Embedder initialized successfully
+2025-09-17 18:38:33,363 - models.reranker - INFO - Attempting to initialize MiniLM Reranker...
+2025-09-17 18:38:33,363 - models.reranker - INFO - Initializing MiniLM Reranker on device: cuda
+2025-09-17 18:38:33,364 - models.reranker - INFO - Loading reranker model: cross-encoder/ms-marco-MiniLM-L-6-v2
+2025-09-17 18:38:33,364 - sentence_transformers.cross_encoder.util - WARNING - The CrossEncoder `model_name` argument was renamed and is now deprecated, please use `model_name_or_path` instead.
+2025-09-17 18:38:37,463 - models.reranker - INFO - Reranker loaded successfully - Device: cuda, Max length: 512, Batch size: 16
+2025-09-17 18:38:37,526 - models.reranker - INFO - Reranked 3 candidates in 62.8ms (batch_size=3)
+2025-09-17 18:38:37,526 - models.reranker - INFO - Reranking test passed - 3 candidates reranked in 63.2ms
+2025-09-17 18:38:37,526 - models.reranker - INFO - MiniLM Reranker initialized successfully
+2025-09-17 18:38:37,527 - pipeline.rag_pipeline - INFO - Reranker initialized successfully
+2025-09-17 18:38:37,527 - models.embedder - INFO - Attempting to initialize Sentence Transformers embedder...
+2025-09-17 18:38:37,529 - models.embedder - INFO - Using device: cuda
+2025-09-17 18:38:37,529 - models.embedder - INFO - Loading embedding model: Qwen/Qwen3-Embedding-0.6B
+2025-09-17 18:38:37,533 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2025-09-17 18:38:45,593 - sentence_transformers.SentenceTransformer - INFO - 1 prompt is loaded, with the key: query
+2025-09-17 18:38:45,639 - models.embedder - INFO - Model loaded successfully - Dimension: 1024, Device: cuda, Max sequence length: 32768
+2025-09-17 18:38:45,705 - models.embedder - INFO - Generated embeddings for 3 queries
+2025-09-17 18:38:45,706 - models.embedder - INFO - Embedding tests passed successfully
+2025-09-17 18:38:45,706 - models.embedder - INFO - Sentence Transformers embedder initialized successfully
+2025-09-17 18:38:45,706 - retrieval.retriever - INFO - Hybrid retrieval system initialized
+2025-09-17 18:38:45,706 - pipeline.rag_pipeline - INFO - Retriever initialized successfully
+2025-09-17 18:38:45,707 - pipeline.rag_pipeline - INFO - RAG Pipeline fully initialized and ready
+2025-09-17 18:38:59,787 - models.gemini_client - INFO - Filter extraction - Query: 'Who is MK Stalin ?...' Raw: {} Validated: {}
+2025-09-17 18:38:59,788 - retrieval.filter_manager - INFO - Updated filters - Query: 'Who is MK Stalin ?...' Active filters: {}
+2025-09-17 18:39:00,247 - retrieval.retriever - INFO - Retrieved 10 results for query 'Who is MK Stalin ?...' in 6253.7ms
+2025-09-17 18:39:05,212 - pipeline.rag_pipeline - INFO - RAG query completed - Query: 'Who is MK Stalin ?...' Results: 5 Time: 11218.8ms
+2025-09-17 18:39:31,767 - models.gemini_client - ERROR - Attempt 1 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 26
+}
+]
+2025-09-17 18:39:31,768 - models.gemini_client - INFO - Retrying in 1 seconds...
+2025-09-17 18:39:32,142 - models.gemini_client - ERROR - Attempt 2 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 25
+}
+]
+2025-09-17 18:39:32,143 - models.gemini_client - INFO - Retrying in 2 seconds...
+2025-09-17 18:39:33,271 - models.gemini_client - ERROR - Attempt 3 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 24
+}
+]
+2025-09-17 18:39:33,272 - models.gemini_client - ERROR - All retry attempts failed
+2025-09-17 18:39:33,273 - models.gemini_client - ERROR - No response from Gemini for filter extraction
+2025-09-17 18:39:33,273 - retrieval.filter_manager - INFO - Updated filters - Query: 'Who is MK Stalin ?...' Active filters: {}
+2025-09-17 18:39:33,559 - models.gemini_client - ERROR - Attempt 1 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 24
+}
+]
+2025-09-17 18:39:33,561 - models.gemini_client - INFO - Retrying in 1 seconds...
+2025-09-17 18:39:34,704 - models.gemini_client - ERROR - Attempt 2 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 23
+}
+]
+2025-09-17 18:39:34,705 - models.gemini_client - INFO - Retrying in 2 seconds...
+2025-09-17 18:39:35,009 - models.gemini_client - ERROR - Attempt 3 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 22
+}
+]
+2025-09-17 18:39:35,010 - models.gemini_client - ERROR - All retry attempts failed
+2025-09-17 18:39:35,010 - pipeline.rag_pipeline - INFO - RAG query completed - Query: 'Who is MK Stalin ?...' Results: 5 Time: 3546.7ms
+2025-09-17 19:26:16,328 - __main__ - INFO - Initializing Ollama generator with gemma:2b-instruct
+2025-09-17 19:26:20,420 - __main__ - ERROR - Failed to initialize Ollama client: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001B4C2FECD40>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+2025-09-17 19:27:07,155 - __main__ - INFO - Initializing Ollama generator with gemma:2b-instruct
+2025-09-17 19:27:14,491 - __main__ - INFO - LangChain Ollama client initialized successfully
+2025-09-17 19:32:24,102 - datasets - INFO - TensorFlow version 2.20.0 available.
+2025-09-17 19:32:26,668 - tensorflow - WARNING - From C:\db\.venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-09-17 19:32:26,975 - data.loader - INFO - Loading all data components...
+2025-09-17 19:32:26,975 - data.loader - INFO - Loading embeddings from: C:\db\Gemini_Generated_Json\mk_stalin\mk_stalin_embeddings.npy
+2025-09-17 19:32:27,086 - data.loader - INFO - Loaded embeddings - Shape: (47801, 1024), Dtype: float32, Size: 186.72 MB
+2025-09-17 19:32:27,086 - data.loader - INFO - Loading embedding map from: C:\db\Gemini_Generated_Json\mk_stalin\mk_stalin_embedding_map.json
+2025-09-17 19:32:27,091 - data.loader - INFO - Loaded embedding map - Articles: 2499, Total statement indices: 47801
+2025-09-17 19:32:27,091 - data.loader - INFO - Loading articles from: C:\db\Gemini_Generated_Json\mk_stalin\mk_stalin_consolidated_articles_excluding_none.json
+2025-09-17 19:32:27,361 - data.loader - INFO - Loaded articles - Count: 2499, Total statements: 47801
+2025-09-17 19:32:27,361 - data.loader - INFO - Validating data consistency...
+2025-09-17 19:32:27,363 - data.loader - INFO - Data consistency validation passed
+2025-09-17 19:32:27,364 - data.loader - INFO - Building statements index...
+2025-09-17 19:32:27,655 - data.loader - INFO - Built statements index with 47801 entries
+2025-09-17 19:32:27,668 - data.loader - INFO - ==================================================
+2025-09-17 19:32:27,669 - data.loader - INFO - DATA STATISTICS
+2025-09-17 19:32:27,669 - data.loader - INFO - ==================================================
+2025-09-17 19:32:27,669 - data.loader - INFO - Total Articles: 2499
+2025-09-17 19:32:27,669 - data.loader - INFO - Total Statements: 47801
+2025-09-17 19:32:27,670 - data.loader - INFO - Embedding Dimensions: 1024
+2025-09-17 19:32:27,670 - data.loader - INFO - Avg Statements per Article: 19.13
+2025-09-17 19:32:27,670 - data.loader - INFO - 
+Theme Distribution:
+2025-09-17 19:32:27,671 - data.loader - INFO -   Politics: 28420 (59.5%)
+2025-09-17 19:32:27,671 - data.loader - INFO -   Law & Governance: 16495 (34.5%)
+2025-09-17 19:32:27,671 - data.loader - INFO -   Economy & Finance: 10713 (22.4%)
+2025-09-17 19:32:27,671 - data.loader - INFO -   Infrastructure & Development: 8703 (18.2%)
+2025-09-17 19:32:27,671 - data.loader - INFO -   Social Justice & Reservation: 8533 (17.9%)
+2025-09-17 19:32:27,671 - data.loader - INFO -   Health & Social Welfare: 6074 (12.7%)
+2025-09-17 19:32:27,671 - data.loader - INFO -   Education: 4880 (10.2%)
+2025-09-17 19:32:27,671 - data.loader - INFO -   Sports & Culture: 3448 (7.2%)
+2025-09-17 19:32:27,672 - data.loader - INFO -   Environment & Sustainability: 2501 (5.2%)
+2025-09-17 19:32:27,672 - data.loader - INFO -   Tourism: 532 (1.1%)
+2025-09-17 19:32:27,672 - data.loader - INFO -   Social Welfare: 163 (0.3%)
+2025-09-17 19:32:27,673 - data.loader - INFO -   International Relations: 50 (0.1%)
+2025-09-17 19:32:27,673 - data.loader - INFO -   Policies & Schemes: 41 (0.1%)
+2025-09-17 19:32:27,673 - data.loader - INFO -   Science & Technology: 33 (0.1%)
+2025-09-17 19:32:27,673 - data.loader - INFO -   Media: 32 (0.1%)
+2025-09-17 19:32:27,673 - data.loader - INFO -   Agriculture & Rural Development: 28 (0.1%)
+2025-09-17 19:32:27,673 - data.loader - INFO -   Technology: 21 (0.0%)
+2025-09-17 19:32:27,674 - data.loader - INFO -   Arts & Culture: 14 (0.0%)
+2025-09-17 19:32:27,674 - data.loader - INFO -   Social Welfare & Health: 12 (0.0%)
+2025-09-17 19:32:27,674 - data.loader - INFO -   National Security: 11 (0.0%)
+2025-09-17 19:32:27,675 - data.loader - INFO -   Social & Culture: 11 (0.0%)
+2025-09-17 19:32:27,675 - data.loader - INFO -   Media & Journalism: 11 (0.0%)
+2025-09-17 19:32:27,675 - data.loader - INFO -   Culture & Sports: 10 (0.0%)
+2025-09-17 19:32:27,675 - data.loader - INFO -   Culture: 9 (0.0%)
+2025-09-17 19:32:27,675 - data.loader - INFO -   Religion: 9 (0.0%)
+2025-09-17 19:32:27,675 - data.loader - INFO -   Urban Development: 8 (0.0%)
+2025-09-17 19:32:27,675 - data.loader - INFO -   History: 5 (0.0%)
+2025-09-17 19:32:27,676 - data.loader - INFO -   Media & Communication: 4 (0.0%)
+2025-09-17 19:32:27,676 - data.loader - INFO -   Locations: 3 (0.0%)
+2025-09-17 19:32:27,676 - data.loader - INFO -   Rural Development: 2 (0.0%)
+2025-09-17 19:32:27,676 - data.loader - INFO -   Social Welfare & Development: 1 (0.0%)
+2025-09-17 19:32:27,676 - data.loader - INFO -   Agriculture: 1 (0.0%)
+2025-09-17 19:32:27,676 - data.loader - INFO -   Security: 1 (0.0%)
+2025-09-17 19:32:27,676 - data.loader - INFO - 
+Sentiment Distribution:
+2025-09-17 19:32:27,676 - data.loader - INFO -   Neutral: 21978 (46.0%)
+2025-09-17 19:32:27,676 - data.loader - INFO -   Positive: 13874 (29.0%)
+2025-09-17 19:32:27,676 - data.loader - INFO -   Negative: 11933 (25.0%)
+2025-09-17 19:32:27,677 - data.loader - INFO -   Mixed: 16 (0.0%)
+2025-09-17 19:32:27,677 - data.loader - INFO - ==================================================
+2025-09-17 19:32:27,677 - data.loader - INFO - All data loaded and validated successfully
+2025-09-17 19:32:27,677 - evaluation.test_suite - INFO - Test Suite Generator initialized
+2025-09-17 19:32:27,677 - evaluation.pipeline_analyzer - INFO - Pipeline Analyzer initialized
+2025-09-17 19:32:27,677 - evaluation.run_evaluation - INFO - Evaluation Runner initialized
+2025-09-17 19:32:27,678 - evaluation.run_evaluation - INFO - Starting quick evaluation
+2025-09-17 19:32:27,678 - pipeline.rag_pipeline - INFO - RAG Pipeline orchestrator initialized
+2025-09-17 19:32:27,678 - pipeline.rag_pipeline - INFO - Initializing RAG Pipeline components...
+2025-09-17 19:32:27,678 - data.weaviate_setup - INFO - Connecting to Weaviate at http://localhost:8080
+2025-09-17 19:32:28,465 - data.weaviate_setup - INFO - Successfully connected to Weaviate
+2025-09-17 19:32:28,466 - pipeline.rag_pipeline - INFO - Weaviate initialized successfully
+2025-09-17 19:32:28,467 - models.gemini_client - INFO - Initialized Gemini client with model: gemini-1.5-flash
+2025-09-17 19:32:28,467 - pipeline.rag_pipeline - INFO - Gemini initialized successfully (filter extraction only)
+2025-09-17 19:32:28,468 - models.embedder - INFO - Attempting to initialize Sentence Transformers embedder...
+2025-09-17 19:32:28,506 - models.embedder - INFO - Using device: cuda
+2025-09-17 19:32:28,506 - models.embedder - INFO - Loading embedding model: Qwen/Qwen3-Embedding-0.6B
+2025-09-17 19:32:28,509 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2025-09-17 19:32:36,578 - sentence_transformers.SentenceTransformer - INFO - 1 prompt is loaded, with the key: query
+2025-09-17 19:32:37,128 - models.embedder - INFO - Model loaded successfully - Dimension: 1024, Device: cuda, Max sequence length: 32768
+2025-09-17 19:32:37,240 - models.embedder - INFO - Generated embeddings for 3 queries
+2025-09-17 19:32:37,240 - models.embedder - INFO - Embedding tests passed successfully
+2025-09-17 19:32:37,240 - models.embedder - INFO - Sentence Transformers embedder initialized successfully
+2025-09-17 19:32:37,240 - pipeline.rag_pipeline - INFO - Embedder initialized successfully
+2025-09-17 19:32:37,240 - models.reranker - INFO - Attempting to initialize MiniLM Reranker...
+2025-09-17 19:32:37,241 - models.reranker - INFO - Initializing MiniLM Reranker on device: cuda
+2025-09-17 19:32:37,241 - models.reranker - INFO - Loading reranker model: cross-encoder/ms-marco-MiniLM-L-6-v2
+2025-09-17 19:32:37,241 - sentence_transformers.cross_encoder.util - WARNING - The CrossEncoder `model_name` argument was renamed and is now deprecated, please use `model_name_or_path` instead.
+2025-09-17 19:32:40,891 - models.reranker - INFO - Reranker loaded successfully - Device: cuda, Max length: 512, Batch size: 16
+2025-09-17 19:32:40,954 - models.reranker - INFO - Reranked 3 candidates in 62.1ms (batch_size=3)
+2025-09-17 19:32:40,955 - models.reranker - INFO - Reranking test passed - 3 candidates reranked in 62.1ms
+2025-09-17 19:32:40,955 - models.reranker - INFO - MiniLM Reranker initialized successfully
+2025-09-17 19:32:40,955 - pipeline.rag_pipeline - INFO - Reranker initialized successfully
+2025-09-17 19:32:40,956 - models.embedder - INFO - Attempting to initialize Sentence Transformers embedder...
+2025-09-17 19:32:40,956 - models.embedder - INFO - Using device: cuda
+2025-09-17 19:32:40,957 - models.embedder - INFO - Loading embedding model: Qwen/Qwen3-Embedding-0.6B
+2025-09-17 19:32:40,961 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2025-09-17 19:32:48,812 - sentence_transformers.SentenceTransformer - INFO - 1 prompt is loaded, with the key: query
+2025-09-17 19:32:48,853 - models.embedder - INFO - Model loaded successfully - Dimension: 1024, Device: cuda, Max sequence length: 32768
+2025-09-17 19:32:48,929 - models.embedder - INFO - Generated embeddings for 3 queries
+2025-09-17 19:32:48,930 - models.embedder - INFO - Embedding tests passed successfully
+2025-09-17 19:32:48,930 - models.embedder - INFO - Sentence Transformers embedder initialized successfully
+2025-09-17 19:32:48,930 - retrieval.retriever - INFO - Hybrid retrieval system initialized
+2025-09-17 19:32:48,930 - pipeline.rag_pipeline - INFO - Retriever initialized successfully
+2025-09-17 19:32:48,930 - models.ollama_generator - INFO - Initializing Ollama generator with gemma:2b-instruct
+2025-09-17 19:32:56,461 - models.ollama_generator - INFO - LangChain Ollama client initialized successfully
+2025-09-17 19:32:56,461 - pipeline.rag_pipeline - INFO - Ollama generator initialized successfully
+2025-09-17 19:32:56,461 - pipeline.rag_pipeline - INFO - RAG Pipeline fully initialized and ready
+2025-09-17 19:32:56,469 - models.gemini_client - INFO - Initialized Gemini client with model: gemini-1.5-flash
+2025-09-17 19:32:56,469 - evaluation.evaluator - INFO - RAG Evaluator initialized
+2025-09-17 19:32:56,469 - evaluation.run_evaluation - INFO - Running quick evaluation with 5 queries
+2025-09-17 19:32:56,469 - evaluation.run_evaluation - INFO - Evaluating query 1/5: What is the politician's stance on economic develo...
+2025-09-17 19:32:56,469 - evaluation.evaluator - INFO - Evaluating query: 'What is the politician's stance on economic development?'
+2025-09-17 19:32:56,949 - models.gemini_client - ERROR - Attempt 1 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+}
+]
+2025-09-17 19:32:56,949 - models.gemini_client - INFO - Retrying in 1 seconds...
+2025-09-17 19:32:58,069 - models.gemini_client - ERROR - Attempt 2 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 59
+}
+]
+2025-09-17 19:32:58,070 - models.gemini_client - INFO - Retrying in 2 seconds...
+2025-09-17 19:32:58,382 - models.gemini_client - ERROR - Attempt 3 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 59
+}
+]
+2025-09-17 19:32:58,382 - models.gemini_client - ERROR - All retry attempts failed
+2025-09-17 19:32:58,383 - models.gemini_client - ERROR - No response from Gemini for filter extraction
+2025-09-17 19:32:58,383 - retrieval.filter_manager - INFO - Updated filters - Query: 'What is the politician's stance on economic develo...' Active filters: {}
+2025-09-17 19:32:58,537 - retrieval.retriever - INFO - Retrieved 10 results for query 'What is the politician's stance on economic develo...' in 2067.0ms
+2025-09-17 19:33:01,124 - pipeline.rag_pipeline - INFO - RAG query completed - Query: 'What is the politician's stance on economic develo...' Results: 5 Time: 4654.3ms
+2025-09-17 19:33:01,399 - models.gemini_client - ERROR - Attempt 1 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 56
+}
+]
+2025-09-17 19:33:01,399 - models.gemini_client - INFO - Retrying in 1 seconds...
+2025-09-17 19:33:02,529 - models.gemini_client - ERROR - Attempt 2 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 55
+}
+]
+2025-09-17 19:33:02,530 - models.gemini_client - INFO - Retrying in 2 seconds...
+2025-09-17 19:33:02,805 - models.gemini_client - ERROR - Attempt 3 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 54
+}
+]
+2025-09-17 19:33:02,806 - models.gemini_client - ERROR - All retry attempts failed
+2025-09-17 19:33:03,951 - models.gemini_client - ERROR - Attempt 1 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 53
+}
+]
+2025-09-17 19:33:03,951 - models.gemini_client - INFO - Retrying in 1 seconds...
+2025-09-17 19:33:04,231 - models.gemini_client - ERROR - Attempt 2 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 53
+}
+]
+2025-09-17 19:33:04,231 - models.gemini_client - INFO - Retrying in 2 seconds...
+2025-09-17 19:33:05,465 - models.gemini_client - ERROR - Attempt 3 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 52
+}
+]
+2025-09-17 19:33:05,466 - models.gemini_client - ERROR - All retry attempts failed
+2025-09-17 19:33:05,772 - models.gemini_client - ERROR - Attempt 1 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 52
+}
+]
+2025-09-17 19:33:05,773 - models.gemini_client - INFO - Retrying in 1 seconds...
+2025-09-17 19:33:06,904 - models.gemini_client - ERROR - Attempt 2 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 50
+}
+]
+2025-09-17 19:33:06,905 - models.gemini_client - INFO - Retrying in 2 seconds...
+2025-09-17 19:33:07,310 - models.gemini_client - ERROR - Attempt 3 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 50
+}
+]
+2025-09-17 19:33:07,312 - models.gemini_client - ERROR - All retry attempts failed
+2025-09-17 19:33:07,314 - evaluation.evaluator - INFO - Evaluation completed - Overall: 0.30, Retrieval: 0.23, Generation: 0.38
+2025-09-17 19:33:07,315 - evaluation.run_evaluation - INFO - Evaluating query 2/5: Show me positive statements about politics...
+2025-09-17 19:33:07,315 - evaluation.evaluator - INFO - Evaluating query: 'Show me positive statements about politics'
+2025-09-17 19:33:08,435 - models.gemini_client - ERROR - Attempt 1 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 49
+}
+]
+2025-09-17 19:33:08,436 - models.gemini_client - INFO - Retrying in 1 seconds...
+2025-09-17 19:33:08,733 - models.gemini_client - ERROR - Attempt 2 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 49
+}
+]
+2025-09-17 19:33:08,733 - models.gemini_client - INFO - Retrying in 2 seconds...
+2025-09-17 19:33:09,869 - models.gemini_client - ERROR - Attempt 3 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 47
+}
+]
+2025-09-17 19:33:09,871 - models.gemini_client - ERROR - All retry attempts failed
+2025-09-17 19:33:09,871 - models.gemini_client - ERROR - No response from Gemini for filter extraction
+2025-09-17 19:33:09,871 - retrieval.filter_manager - INFO - Updated filters - Query: 'Show me positive statements about politics...' Active filters: {}
+2025-09-17 19:33:10,314 - retrieval.retriever - INFO - Retrieved 10 results for query 'Show me positive statements about politics...' in 2999.9ms
+2025-09-17 19:33:30,280 - pipeline.rag_pipeline - INFO - RAG query completed - Query: 'Show me positive statements about politics...' Results: 5 Time: 22964.9ms
+2025-09-17 19:33:30,557 - models.gemini_client - ERROR - Attempt 1 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 27
+}
+]
+2025-09-17 19:33:30,558 - models.gemini_client - INFO - Retrying in 1 seconds...
+2025-09-17 19:33:31,782 - models.gemini_client - ERROR - Attempt 2 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 26
+}
+]
+2025-09-17 19:33:31,782 - models.gemini_client - INFO - Retrying in 2 seconds...
+2025-09-17 19:33:32,090 - models.gemini_client - ERROR - Attempt 3 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 25
+}
+]
+2025-09-17 19:33:32,092 - models.gemini_client - ERROR - All retry attempts failed
+2025-09-17 19:33:33,239 - models.gemini_client - ERROR - Attempt 1 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 24
+}
+]
+2025-09-17 19:33:33,239 - models.gemini_client - INFO - Retrying in 1 seconds...
+2025-09-17 19:33:33,524 - models.gemini_client - ERROR - Attempt 2 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 24
+}
+]
+2025-09-17 19:33:33,524 - models.gemini_client - INFO - Retrying in 2 seconds...
+2025-09-17 19:33:34,662 - models.gemini_client - ERROR - Attempt 3 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 23
+}
+]
+2025-09-17 19:33:34,663 - models.gemini_client - ERROR - All retry attempts failed
+2025-09-17 19:33:34,951 - models.gemini_client - ERROR - Attempt 1 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 22
+}
+]
+2025-09-17 19:33:34,952 - models.gemini_client - INFO - Retrying in 1 seconds...
+2025-09-17 19:33:36,090 - models.gemini_client - ERROR - Attempt 2 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 21
+}
+]
+2025-09-17 19:33:36,091 - models.gemini_client - INFO - Retrying in 2 seconds...
+2025-09-17 19:33:36,372 - models.gemini_client - ERROR - Attempt 3 failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 21
+}
+]
+2025-09-17 19:33:36,373 - models.gemini_client - ERROR - All retry attempts failed
+2025-09-17 19:33:36,374 - evaluation.evaluator - INFO - Evaluation completed - Overall: 0.27, Retrieval: 0.24, Generation: 0.29
+2025-09-17 19:33:36,374 - evaluation.run_evaluation - INFO - Evaluating query 3/5: Find statements about infrastructure projects in A...
+2025-09-17 19:33:36,375 - evaluation.evaluator - INFO - Evaluating query: 'Find statements about infrastructure projects in Ariyalur'
+2025-09-17 19:33:36,596 - data.weaviate_setup - INFO - Weaviate connection closed
+2025-09-17 19:33:36,596 - pipeline.rag_pipeline - INFO - RAG Pipeline closed successfully
+2025-09-17 19:33:57,225 - datasets - INFO - TensorFlow version 2.20.0 available.
+2025-09-17 19:33:59,701 - tensorflow - WARNING - From C:\db\.venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-09-17 19:34:00,030 - data.loader - INFO - Loading all data components...
+2025-09-17 19:34:00,031 - data.loader - INFO - Loading embeddings from: C:\db\Gemini_Generated_Json\mk_stalin\mk_stalin_embeddings.npy
+2025-09-17 19:34:00,180 - data.loader - INFO - Loaded embeddings - Shape: (47801, 1024), Dtype: float32, Size: 186.72 MB
+2025-09-17 19:34:00,182 - data.loader - INFO - Loading embedding map from: C:\db\Gemini_Generated_Json\mk_stalin\mk_stalin_embedding_map.json
+2025-09-17 19:34:00,187 - data.loader - INFO - Loaded embedding map - Articles: 2499, Total statement indices: 47801
+2025-09-17 19:34:00,187 - data.loader - INFO - Loading articles from: C:\db\Gemini_Generated_Json\mk_stalin\mk_stalin_consolidated_articles_excluding_none.json
+2025-09-17 19:34:00,456 - data.loader - INFO - Loaded articles - Count: 2499, Total statements: 47801
+2025-09-17 19:34:00,457 - data.loader - INFO - Validating data consistency...
+2025-09-17 19:34:00,459 - data.loader - INFO - Data consistency validation passed
+2025-09-17 19:34:00,460 - data.loader - INFO - Building statements index...
+2025-09-17 19:34:00,770 - data.loader - INFO - Built statements index with 47801 entries
+2025-09-17 19:34:00,787 - data.loader - INFO - ==================================================
+2025-09-17 19:34:00,788 - data.loader - INFO - DATA STATISTICS
+2025-09-17 19:34:00,788 - data.loader - INFO - ==================================================
+2025-09-17 19:34:00,788 - data.loader - INFO - Total Articles: 2499
+2025-09-17 19:34:00,788 - data.loader - INFO - Total Statements: 47801
+2025-09-17 19:34:00,788 - data.loader - INFO - Embedding Dimensions: 1024
+2025-09-17 19:34:00,788 - data.loader - INFO - Avg Statements per Article: 19.13
+2025-09-17 19:34:00,789 - data.loader - INFO - 
+Theme Distribution:
+2025-09-17 19:34:00,789 - data.loader - INFO -   Politics: 28420 (59.5%)
+2025-09-17 19:34:00,789 - data.loader - INFO -   Law & Governance: 16495 (34.5%)
+2025-09-17 19:34:00,789 - data.loader - INFO -   Economy & Finance: 10713 (22.4%)
+2025-09-17 19:34:00,789 - data.loader - INFO -   Infrastructure & Development: 8703 (18.2%)
+2025-09-17 19:34:00,789 - data.loader - INFO -   Social Justice & Reservation: 8533 (17.9%)
+2025-09-17 19:34:00,789 - data.loader - INFO -   Health & Social Welfare: 6074 (12.7%)
+2025-09-17 19:34:00,789 - data.loader - INFO -   Education: 4880 (10.2%)
+2025-09-17 19:34:00,789 - data.loader - INFO -   Sports & Culture: 3448 (7.2%)
+2025-09-17 19:34:00,789 - data.loader - INFO -   Environment & Sustainability: 2501 (5.2%)
+2025-09-17 19:34:00,789 - data.loader - INFO -   Tourism: 532 (1.1%)
+2025-09-17 19:34:00,789 - data.loader - INFO -   Social Welfare: 163 (0.3%)
+2025-09-17 19:34:00,789 - data.loader - INFO -   International Relations: 50 (0.1%)
+2025-09-17 19:34:00,789 - data.loader - INFO -   Policies & Schemes: 41 (0.1%)
+2025-09-17 19:34:00,789 - data.loader - INFO -   Science & Technology: 33 (0.1%)
+2025-09-17 19:34:00,789 - data.loader - INFO -   Media: 32 (0.1%)
+2025-09-17 19:34:00,789 - data.loader - INFO -   Agriculture & Rural Development: 28 (0.1%)
+2025-09-17 19:34:00,789 - data.loader - INFO -   Technology: 21 (0.0%)
+2025-09-17 19:34:00,789 - data.loader - INFO -   Arts & Culture: 14 (0.0%)
+2025-09-17 19:34:00,789 - data.loader - INFO -   Social Welfare & Health: 12 (0.0%)
+2025-09-17 19:34:00,789 - data.loader - INFO -   National Security: 11 (0.0%)
+2025-09-17 19:34:00,790 - data.loader - INFO -   Social & Culture: 11 (0.0%)
+2025-09-17 19:34:00,790 - data.loader - INFO -   Media & Journalism: 11 (0.0%)
+2025-09-17 19:34:00,790 - data.loader - INFO -   Culture & Sports: 10 (0.0%)
+2025-09-17 19:34:00,790 - data.loader - INFO -   Culture: 9 (0.0%)
+2025-09-17 19:34:00,790 - data.loader - INFO -   Religion: 9 (0.0%)
+2025-09-17 19:34:00,790 - data.loader - INFO -   Urban Development: 8 (0.0%)
+2025-09-17 19:34:00,790 - data.loader - INFO -   History: 5 (0.0%)
+2025-09-17 19:34:00,790 - data.loader - INFO -   Media & Communication: 4 (0.0%)
+2025-09-17 19:34:00,790 - data.loader - INFO -   Locations: 3 (0.0%)
+2025-09-17 19:34:00,790 - data.loader - INFO -   Rural Development: 2 (0.0%)
+2025-09-17 19:34:00,790 - data.loader - INFO -   Social Welfare & Development: 1 (0.0%)
+2025-09-17 19:34:00,790 - data.loader - INFO -   Agriculture: 1 (0.0%)
+2025-09-17 19:34:00,790 - data.loader - INFO -   Security: 1 (0.0%)
+2025-09-17 19:34:00,790 - data.loader - INFO - 
+Sentiment Distribution:
+2025-09-17 19:34:00,790 - data.loader - INFO -   Neutral: 21978 (46.0%)
+2025-09-17 19:34:00,791 - data.loader - INFO -   Positive: 13874 (29.0%)
+2025-09-17 19:34:00,791 - data.loader - INFO -   Negative: 11933 (25.0%)
+2025-09-17 19:34:00,791 - data.loader - INFO -   Mixed: 16 (0.0%)
+2025-09-17 19:34:00,791 - data.loader - INFO - ==================================================
+2025-09-17 19:34:00,791 - data.loader - INFO - All data loaded and validated successfully
+2025-09-17 19:34:00,791 - evaluation.test_suite - INFO - Test Suite Generator initialized
+2025-09-17 19:34:00,791 - evaluation.pipeline_analyzer - INFO - Pipeline Analyzer initialized
+2025-09-17 19:34:00,791 - evaluation.run_evaluation - INFO - Evaluation Runner initialized
+2025-09-17 19:34:00,791 - evaluation.run_evaluation - INFO - Starting quick evaluation
+2025-09-17 19:34:00,791 - pipeline.rag_pipeline - INFO - RAG Pipeline orchestrator initialized
+2025-09-17 19:34:00,793 - pipeline.rag_pipeline - INFO - Initializing RAG Pipeline components...
+2025-09-17 19:34:00,793 - data.weaviate_setup - INFO - Connecting to Weaviate at http://localhost:8080
+2025-09-17 19:34:01,492 - data.weaviate_setup - INFO - Successfully connected to Weaviate
+2025-09-17 19:34:01,492 - pipeline.rag_pipeline - INFO - Weaviate initialized successfully
+2025-09-17 19:34:01,493 - models.gemini_client - INFO - Initialized Gemini client with model: gemini-1.5-flash
+2025-09-17 19:34:01,493 - pipeline.rag_pipeline - INFO - Gemini initialized successfully (filter extraction only)
+2025-09-17 19:34:01,493 - models.embedder - INFO - Attempting to initialize Sentence Transformers embedder...
+2025-09-17 19:34:01,516 - models.embedder - INFO - Using device: cuda
+2025-09-17 19:34:01,517 - models.embedder - INFO - Loading embedding model: Qwen/Qwen3-Embedding-0.6B
+2025-09-17 19:34:01,519 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2025-09-17 19:34:10,407 - sentence_transformers.SentenceTransformer - INFO - 1 prompt is loaded, with the key: query
+2025-09-17 19:34:11,012 - models.embedder - INFO - Model loaded successfully - Dimension: 1024, Device: cuda, Max sequence length: 32768
+2025-09-17 19:34:11,128 - models.embedder - INFO - Generated embeddings for 3 queries
+2025-09-17 19:34:11,129 - models.embedder - INFO - Embedding tests passed successfully
+2025-09-17 19:34:11,129 - models.embedder - INFO - Sentence Transformers embedder initialized successfully
+2025-09-17 19:34:11,129 - pipeline.rag_pipeline - INFO - Embedder initialized successfully
+2025-09-17 19:34:11,129 - models.reranker - INFO - Attempting to initialize MiniLM Reranker...
+2025-09-17 19:34:11,129 - models.reranker - INFO - Initializing MiniLM Reranker on device: cuda
+2025-09-17 19:34:11,130 - models.reranker - INFO - Loading reranker model: cross-encoder/ms-marco-MiniLM-L-6-v2
+2025-09-17 19:34:11,130 - sentence_transformers.cross_encoder.util - WARNING - The CrossEncoder `model_name` argument was renamed and is now deprecated, please use `model_name_or_path` instead.
+2025-09-17 19:34:15,098 - models.reranker - INFO - Reranker loaded successfully - Device: cuda, Max length: 512, Batch size: 16
+2025-09-17 19:34:15,133 - models.reranker - INFO - Reranked 3 candidates in 35.6ms (batch_size=3)
+2025-09-17 19:34:15,133 - models.reranker - INFO - Reranking test passed - 3 candidates reranked in 35.6ms
+2025-09-17 19:34:15,134 - models.reranker - INFO - MiniLM Reranker initialized successfully
+2025-09-17 19:34:15,134 - pipeline.rag_pipeline - INFO - Reranker initialized successfully
+2025-09-17 19:34:15,135 - models.embedder - INFO - Attempting to initialize Sentence Transformers embedder...
+2025-09-17 19:34:15,135 - models.embedder - INFO - Using device: cuda
+2025-09-17 19:34:15,135 - models.embedder - INFO - Loading embedding model: Qwen/Qwen3-Embedding-0.6B
+2025-09-17 19:34:15,137 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2025-09-17 19:34:23,313 - sentence_transformers.SentenceTransformer - INFO - 1 prompt is loaded, with the key: query
+2025-09-17 19:34:23,356 - models.embedder - INFO - Model loaded successfully - Dimension: 1024, Device: cuda, Max sequence length: 32768
+2025-09-17 19:34:23,443 - models.embedder - INFO - Generated embeddings for 3 queries
+2025-09-17 19:34:23,443 - models.embedder - INFO - Embedding tests passed successfully
+2025-09-17 19:34:23,443 - models.embedder - INFO - Sentence Transformers embedder initialized successfully
+2025-09-17 19:34:23,443 - retrieval.retriever - INFO - Hybrid retrieval system initialized
+2025-09-17 19:34:23,443 - pipeline.rag_pipeline - INFO - Retriever initialized successfully
+2025-09-17 19:34:23,445 - models.ollama_generator - INFO - Initializing Ollama generator with gemma:2b-instruct
+2025-09-17 19:34:26,776 - models.ollama_generator - INFO - LangChain Ollama client initialized successfully
+2025-09-17 19:34:26,777 - pipeline.rag_pipeline - INFO - Ollama generator initialized successfully
+2025-09-17 19:34:26,777 - pipeline.rag_pipeline - INFO - RAG Pipeline fully initialized and ready
+2025-09-17 19:34:26,780 - models.gemini_client - INFO - Initialized Gemini client with model: gemini-1.5-flash
+2025-09-17 19:34:26,780 - evaluation.evaluator - INFO - RAG Evaluator initialized
+2025-09-17 19:34:26,780 - evaluation.run_evaluation - INFO - Running quick evaluation with 5 queries
+2025-09-17 19:34:26,780 - evaluation.run_evaluation - INFO - Evaluating query 1/5: What is the politician's stance on economic develo...
+2025-09-17 19:34:26,782 - evaluation.evaluator - INFO - Evaluating query: 'What is the politician's stance on economic development?'
+2025-09-17 19:34:28,852 - models.gemini_client - INFO - Filter extraction - Query: 'What is the politician's stance on economic develo...' Raw: {'theme': ['Economy & Finance'], 'perspective': ['By Politician']} Validated: {'theme': ['Economy & Finance'], 'perspective': ['By Politician']}
+2025-09-17 19:34:28,853 - retrieval.filter_manager - INFO - Updated filters - Query: 'What is the politician's stance on economic develo...' Active filters: {'theme': ['Economy & Finance'], 'perspective': ['By Politician']}
+2025-09-17 19:34:29,246 - retrieval.retriever - INFO - Retrieved 10 results for query 'What is the politician's stance on economic develo...' in 2464.2ms
+2025-09-17 19:34:40,948 - pipeline.rag_pipeline - INFO - RAG query completed - Query: 'What is the politician's stance on economic develo...' Results: 5 Time: 14166.2ms
+2025-09-17 19:35:17,149 - evaluation.evaluator - INFO - Evaluation completed - Overall: 0.86, Retrieval: 0.83, Generation: 0.89
+2025-09-17 19:35:17,149 - evaluation.run_evaluation - INFO - Evaluating query 2/5: Show me positive statements about politics...
+2025-09-17 19:35:17,149 - evaluation.evaluator - INFO - Evaluating query: 'Show me positive statements about politics'
+2025-09-17 19:35:18,690 - models.gemini_client - INFO - Filter extraction - Query: 'Show me positive statements about politics...' Raw: {'sentiment': 'Positive', 'theme': ['Politics']} Validated: {'sentiment': 'Positive', 'theme': ['Politics']}
+2025-09-17 19:35:18,690 - retrieval.filter_manager - INFO - Updated filters - Query: 'Show me positive statements about politics...' Active filters: {'theme': ['Politics'], 'perspective': ['By Politician'], 'sentiment': 'Positive'}
+2025-09-17 19:35:19,174 - retrieval.retriever - INFO - Retrieved 10 results for query 'Show me positive statements about politics...' in 2024.3ms
+2025-09-17 19:35:31,548 - pipeline.rag_pipeline - INFO - RAG query completed - Query: 'Show me positive statements about politics...' Results: 5 Time: 14398.8ms
+2025-09-17 19:35:34,765 - evaluation.evaluator - INFO - Evaluation completed - Overall: 0.51, Retrieval: 0.36, Generation: 0.66
+2025-09-17 19:35:34,765 - evaluation.run_evaluation - INFO - Evaluating query 3/5: Find statements about infrastructure projects in A...
+2025-09-17 19:35:34,765 - evaluation.evaluator - INFO - Evaluating query: 'Find statements about infrastructure projects in Ariyalur'
+2025-09-17 19:35:35,490 - models.gemini_client - INFO - Filter extraction - Query: 'Find statements about infrastructure projects in A...' Raw: {'theme': ['Infrastructure & Development'], 'source': ['Ariyalur']} Validated: {'source': "['Ariyalur']", 'theme': ['Infrastructure & Development']}
+2025-09-17 19:35:35,491 - retrieval.filter_manager - INFO - Updated filters - Query: 'Find statements about infrastructure projects in A...' Active filters: {'theme': ['Infrastructure & Development'], 'perspective': ['By Politician'], 'sentiment': 'Positive', 'source': "['Ariyalur']"}
+2025-09-17 19:35:35,721 - retrieval.retriever - INFO - Retrieved 0 results for query 'Find statements about infrastructure projects in A...' in 955.2ms
+2025-09-17 19:35:52,475 - pipeline.rag_pipeline - INFO - RAG query completed - Query: 'Find statements about infrastructure projects in A...' Results: 0 Time: 17709.3ms
+2025-09-17 19:35:54,616 - evaluation.evaluator - INFO - Evaluation completed - Overall: 0.15, Retrieval: 0.16, Generation: 0.14
+2025-09-17 19:35:54,617 - evaluation.run_evaluation - INFO - Evaluating query 4/5: What rhetorical statements has the politician made...
+2025-09-17 19:35:54,618 - evaluation.evaluator - INFO - Evaluating query: 'What rhetorical statements has the politician made about the opposition?'
+2025-09-17 19:35:55,758 - models.gemini_client - INFO - Filter extraction - Query: 'What rhetorical statements has the politician made...' Raw: {'classification': ['Rhetoric'], 'perspective': ['By Politician'], 'theme': ['Politics']} Validated: {'theme': ['Politics'], 'classification': ['Rhetoric'], 'perspective': ['By Politician']}
+2025-09-17 19:35:55,758 - retrieval.filter_manager - INFO - Updated filters - Query: 'What rhetorical statements has the politician made...' Active filters: {'theme': ['Politics'], 'perspective': ['By Politician'], 'sentiment': 'Positive', 'source': "['Ariyalur']", 'classification': ['Rhetoric']}
+2025-09-17 19:35:56,096 - retrieval.retriever - INFO - Retrieved 0 results for query 'What rhetorical statements has the politician made...' in 1477.7ms
+2025-09-17 19:36:05,671 - pipeline.rag_pipeline - INFO - RAG query completed - Query: 'What rhetorical statements has the politician made...' Results: 0 Time: 11052.4ms
+2025-09-17 19:36:08,046 - evaluation.evaluator - INFO - Evaluation completed - Overall: 0.27, Retrieval: 0.16, Generation: 0.39
+2025-09-17 19:36:08,047 - evaluation.run_evaluation - INFO - Evaluating query 5/5: How has the politician's approach to governance ev...
+2025-09-17 19:36:08,048 - evaluation.evaluator - INFO - Evaluating query: 'How has the politician's approach to governance evolved?'
+2025-09-17 19:36:09,069 - models.gemini_client - INFO - Filter extraction - Query: 'How has the politician's approach to governance ev...' Raw: {'perspective': ['By Politician'], 'theme': ['Law & Governance'], 'temporal_focus': ['Retrospective']} Validated: {'theme': ['Law & Governance'], 'temporal_focus': ['Retrospective'], 'perspective': ['By Politician']}
+2025-09-17 19:36:09,070 - retrieval.filter_manager - INFO - Updated filters - Query: 'How has the politician's approach to governance ev...' Active filters: {'theme': ['Law & Governance'], 'perspective': ['By Politician'], 'sentiment': 'Positive', 'source': "['Ariyalur']", 'classification': ['Rhetoric'], 'temporal_focus': ['Retrospective']}
+2025-09-17 19:36:09,311 - retrieval.retriever - INFO - Retrieved 0 results for query 'How has the politician's approach to governance ev...' in 1263.0ms
+2025-09-17 19:36:21,904 - pipeline.rag_pipeline - INFO - RAG query completed - Query: 'How has the politician's approach to governance ev...' Results: 0 Time: 13856.2ms
+2025-09-17 19:37:04,044 - evaluation.evaluator - INFO - Evaluation completed - Overall: 0.47, Retrieval: 0.16, Generation: 0.77
+2025-09-17 19:37:04,086 - data.weaviate_setup - INFO - Weaviate connection closed
+2025-09-17 19:37:04,095 - pipeline.rag_pipeline - INFO - RAG Pipeline closed successfully
+2025-09-19 08:39:45,273 - __main__ - INFO - Initializing Weaviate setup...
+2025-09-19 08:39:45,274 - __main__ - INFO - Connecting to Weaviate at http://localhost:8080
+2025-09-19 08:39:46,302 - __main__ - INFO - Successfully connected to Weaviate
+2025-09-19 08:39:46,303 - __main__ - INFO - Loading data...
+2025-09-19 08:39:46,303 - data.loader - INFO - Loading all data components...
+2025-09-19 08:39:46,303 - data.loader - INFO - Loading embeddings from: C:\db\v2\rag_pipeline\Embedding\all_final_embeddings.npy
+2025-09-19 08:39:47,098 - data.loader - INFO - Loaded embeddings - Shape: (221925, 1024), Dtype: float32, Size: 866.89 MB
+2025-09-19 08:39:47,098 - data.loader - INFO - Loading embedding map from: C:\db\v2\rag_pipeline\Embedding\all_final_embedding_map.json
+2025-09-19 08:39:47,153 - data.loader - INFO - Loaded embedding map - Articles: 16935, Total statement indices: 221925
+2025-09-19 08:39:47,153 - data.loader - INFO - Loading articles from: C:\db\v2\rag_pipeline\Embedding\CLEANED_FINAL_POLITICIAN_DATA.json
+2025-09-19 08:39:48,493 - data.loader - INFO - Loaded articles - Count: 16939, Total statements: 222016
+2025-09-19 08:39:48,494 - data.loader - INFO - Validating data consistency...
+2025-09-19 08:39:48,503 - __main__ - ERROR - Weaviate setup failed: Statement count mismatch for dda0514a61356cca3ad91b4ae46f9382: Article has 14, map has 16
+2025-09-19 08:39:48,505 - __main__ - INFO - Weaviate connection closed
+2025-09-19 08:45:05,320 - __main__ - INFO - Initializing Weaviate setup...
+2025-09-19 08:45:05,320 - __main__ - INFO - Connecting to Weaviate at http://localhost:8080
+2025-09-19 08:45:07,355 - __main__ - INFO - Successfully connected to Weaviate
+2025-09-19 08:45:07,355 - __main__ - INFO - Loading data...
+2025-09-19 08:45:07,355 - data.loader - INFO - Loading all data components...
+2025-09-19 08:45:07,355 - data.loader - INFO - Loading embeddings from: C:\db\v2\rag_pipeline\Embedding\all_final_embeddings.npy
+2025-09-19 08:45:09,593 - data.loader - INFO - Loaded embeddings - Shape: (221925, 1024), Dtype: float32, Size: 866.89 MB
+2025-09-19 08:45:09,593 - data.loader - INFO - Loading embedding map from: C:\db\v2\rag_pipeline\Embedding\all_final_embedding_map.json
+2025-09-19 08:45:09,638 - data.loader - INFO - Loaded embedding map - Articles: 16935, Total statement indices: 221925
+2025-09-19 08:45:09,638 - data.loader - INFO - Loading articles from: C:\db\v2\rag_pipeline\Embedding\CLEANED_FINAL_POLITICIAN_DATA.json
+2025-09-19 08:45:11,019 - data.loader - INFO - Loaded articles - Count: 16939, Total statements: 222016
+2025-09-19 08:45:11,019 - data.loader - INFO - Validating data consistency...
+2025-09-19 08:45:11,027 - __main__ - ERROR - Weaviate setup failed: Statement count mismatch for dda0514a61356cca3ad91b4ae46f9382: Article has 14, map has 16
+2025-09-19 08:45:11,045 - __main__ - INFO - Weaviate connection closed
+2025-09-19 08:48:31,815 - __main__ - INFO - Initializing Weaviate setup...
+2025-09-19 08:48:31,815 - __main__ - INFO - Connecting to Weaviate at http://localhost:8080
+2025-09-19 08:48:32,838 - __main__ - INFO - Successfully connected to Weaviate
+2025-09-19 08:48:32,838 - __main__ - INFO - Loading data...
+2025-09-19 08:48:32,838 - data.loader - INFO - Loading all data components...
+2025-09-19 08:48:32,838 - data.loader - INFO - Loading embeddings from: C:\db\Gemini_Generated_Json\mk_stalin\mk_stalin_embeddings.npy
+2025-09-19 08:48:32,959 - data.loader - INFO - Loaded embeddings - Shape: (47801, 1024), Dtype: float32, Size: 186.72 MB
+2025-09-19 08:48:32,959 - data.loader - INFO - Loading embedding map from: C:\db\Gemini_Generated_Json\mk_stalin\mk_stalin_embedding_map.json
+2025-09-19 08:48:32,994 - data.loader - INFO - Loaded embedding map - Articles: 2499, Total statement indices: 47801
+2025-09-19 08:48:32,995 - data.loader - INFO - Loading articles from: C:\db\Gemini_Generated_Json\mk_stalin\mk_stalin_consolidated_articles_excluding_none.json
+2025-09-19 08:48:33,329 - data.loader - INFO - Loaded articles - Count: 2499, Total statements: 47801
+2025-09-19 08:48:33,329 - data.loader - INFO - Validating data consistency...
+2025-09-19 08:48:33,332 - data.loader - INFO - Data consistency validation passed
+2025-09-19 08:48:33,333 - data.loader - INFO - Building statements index...
+2025-09-19 08:48:33,510 - data.loader - INFO - Built statements index with 47801 entries
+2025-09-19 08:48:33,526 - data.loader - INFO - ==================================================
+2025-09-19 08:48:33,527 - data.loader - INFO - DATA STATISTICS
+2025-09-19 08:48:33,527 - data.loader - INFO - ==================================================
+2025-09-19 08:48:33,527 - data.loader - INFO - Total Articles: 2499
+2025-09-19 08:48:33,528 - data.loader - INFO - Total Statements: 47801
+2025-09-19 08:48:33,528 - data.loader - INFO - Embedding Dimensions: 1024
+2025-09-19 08:48:33,528 - data.loader - INFO - Avg Statements per Article: 19.13
+2025-09-19 08:48:33,528 - data.loader - INFO - 
+Theme Distribution:
+2025-09-19 08:48:33,528 - data.loader - INFO -   Politics: 28420 (59.5%)
+2025-09-19 08:48:33,529 - data.loader - INFO -   Law & Governance: 16495 (34.5%)
+2025-09-19 08:48:33,529 - data.loader - INFO -   Economy & Finance: 10713 (22.4%)
+2025-09-19 08:48:33,529 - data.loader - INFO -   Infrastructure & Development: 8703 (18.2%)
+2025-09-19 08:48:33,529 - data.loader - INFO -   Social Justice & Reservation: 8533 (17.9%)
+2025-09-19 08:48:33,529 - data.loader - INFO -   Health & Social Welfare: 6074 (12.7%)
+2025-09-19 08:48:33,529 - data.loader - INFO -   Education: 4880 (10.2%)
+2025-09-19 08:48:33,529 - data.loader - INFO -   Sports & Culture: 3448 (7.2%)
+2025-09-19 08:48:33,530 - data.loader - INFO -   Environment & Sustainability: 2501 (5.2%)
+2025-09-19 08:48:33,530 - data.loader - INFO -   Tourism: 532 (1.1%)
+2025-09-19 08:48:33,530 - data.loader - INFO -   Social Welfare: 163 (0.3%)
+2025-09-19 08:48:33,530 - data.loader - INFO -   International Relations: 50 (0.1%)
+2025-09-19 08:48:33,530 - data.loader - INFO -   Policies & Schemes: 41 (0.1%)
+2025-09-19 08:48:33,530 - data.loader - INFO -   Science & Technology: 33 (0.1%)
+2025-09-19 08:48:33,530 - data.loader - INFO -   Media: 32 (0.1%)
+2025-09-19 08:48:33,530 - data.loader - INFO -   Agriculture & Rural Development: 28 (0.1%)
+2025-09-19 08:48:33,530 - data.loader - INFO -   Technology: 21 (0.0%)
+2025-09-19 08:48:33,530 - data.loader - INFO -   Arts & Culture: 14 (0.0%)
+2025-09-19 08:48:33,530 - data.loader - INFO -   Social Welfare & Health: 12 (0.0%)
+2025-09-19 08:48:33,531 - data.loader - INFO -   National Security: 11 (0.0%)
+2025-09-19 08:48:33,531 - data.loader - INFO -   Social & Culture: 11 (0.0%)
+2025-09-19 08:48:33,531 - data.loader - INFO -   Media & Journalism: 11 (0.0%)
+2025-09-19 08:48:33,531 - data.loader - INFO -   Culture & Sports: 10 (0.0%)
+2025-09-19 08:48:33,531 - data.loader - INFO -   Culture: 9 (0.0%)
+2025-09-19 08:48:33,531 - data.loader - INFO -   Religion: 9 (0.0%)
+2025-09-19 08:48:33,531 - data.loader - INFO -   Urban Development: 8 (0.0%)
+2025-09-19 08:48:33,531 - data.loader - INFO -   History: 5 (0.0%)
+2025-09-19 08:48:33,531 - data.loader - INFO -   Media & Communication: 4 (0.0%)
+2025-09-19 08:48:33,531 - data.loader - INFO -   Locations: 3 (0.0%)
+2025-09-19 08:48:33,532 - data.loader - INFO -   Rural Development: 2 (0.0%)
+2025-09-19 08:48:33,532 - data.loader - INFO -   Social Welfare & Development: 1 (0.0%)
+2025-09-19 08:48:33,532 - data.loader - INFO -   Agriculture: 1 (0.0%)
+2025-09-19 08:48:33,532 - data.loader - INFO -   Security: 1 (0.0%)
+2025-09-19 08:48:33,532 - data.loader - INFO - 
+Sentiment Distribution:
+2025-09-19 08:48:33,532 - data.loader - INFO -   Neutral: 21978 (46.0%)
+2025-09-19 08:48:33,532 - data.loader - INFO -   Positive: 13874 (29.0%)
+2025-09-19 08:48:33,532 - data.loader - INFO -   Negative: 11933 (25.0%)
+2025-09-19 08:48:33,533 - data.loader - INFO -   Mixed: 16 (0.0%)
+2025-09-19 08:48:33,533 - data.loader - INFO - ==================================================
+2025-09-19 08:48:33,533 - data.loader - INFO - All data loaded and validated successfully
+2025-09-19 08:48:33,549 - __main__ - INFO - Collection 'PoliticalStatement' already exists
+2025-09-19 08:48:33,549 - __main__ - INFO - Uploading data to Weaviate...
+2025-09-19 08:48:33,549 - __main__ - INFO - Starting data upload - 47801 statements
+2025-09-19 08:48:36,039 - __main__ - INFO - Uploading 47801 items in batches of 100
+2025-09-19 08:49:24,539 - __main__ - INFO - Upload completed - Success: 47801, Failed: 0
+2025-09-19 08:49:24,769 - __main__ - INFO - Total objects in collection: 95602
+2025-09-19 08:49:25,560 - __main__ - INFO - Testing Weaviate setup...
+2025-09-19 08:49:25,561 - __main__ - INFO - Testing query: 'politics'
+2025-09-19 08:49:25,666 - __main__ - INFO - Query returned 5 results
+2025-09-19 08:49:25,667 - __main__ - INFO - Test query successful!
+2025-09-19 08:49:25,667 - __main__ - INFO - Result 1: Makeup can never turn lies into truth....
+2025-09-19 08:49:25,667 - __main__ - INFO - Result 2: He is worried that people may forget him, so he stands before the media and launches sales propagand...
+2025-09-19 08:49:25,789 - __main__ - ERROR - Failed to get collection stats: Query call with protocol GQL Aggregate failed with message Error in GraphQL response: [
+  {
+    "locations": [
+      {
+        "column": 12,
+        "line": 1
+      }
+    ],
+    "message": "shard yE9A73N54MtD: index queue: missing target vector",
+    "path": [
+      "Aggregate",
+      "PoliticalStatement"
+    ]
+  }
+], for the following query: {Aggregate{PoliticalStatement(groupBy: ["sentiment"]){meta{count} groupedBy { path value } }}}.
+2025-09-19 08:49:25,790 - __main__ - INFO - Collection stats: {'error': 'Query call with protocol GQL Aggregate failed with message Error in GraphQL response: [\n  {\n    "locations": [\n      {\n        "column": 12,\n        "line": 1\n      }\n    ],\n    "message": "shard yE9A73N54MtD: index queue: missing target vector",\n    "path": [\n      "Aggregate",\n      "PoliticalStatement"\n    ]\n  }\n], for the following query: {Aggregate{PoliticalStatement(groupBy: ["sentiment"]){meta{count} groupedBy { path value } }}}.'}
+2025-09-19 08:49:25,799 - __main__ - INFO - Weaviate connection closed
+2025-09-19 08:49:25,799 - __main__ - INFO - Weaviate setup completed successfully!
+2025-11-16 18:47:12,392 - datasets - INFO - TensorFlow version 2.20.0 available.
+2025-11-16 18:47:12,403 - datasets - INFO - JAX version 0.4.35 available.
+2025-11-16 18:47:16,374 - tensorflow - WARNING - From C:\Users\1aapa\AppData\Local\Programs\Python\Python312\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-11-16 18:47:16,894 - pipeline.rag_pipeline - INFO - RAG Pipeline orchestrator initialized
+2025-11-16 18:47:16,894 - pipeline.rag_pipeline - INFO - Initializing RAG Pipeline components...
+2025-11-16 18:47:16,894 - data.weaviate_setup - INFO - Connecting to Weaviate at http://localhost:8080
+2025-11-16 18:47:17,799 - data.weaviate_setup - INFO - Successfully connected to Weaviate
+2025-11-16 18:47:17,799 - pipeline.rag_pipeline - INFO - Weaviate initialized successfully
+2025-11-16 18:47:17,800 - models.gemini_client - INFO - Initialized Gemini client with model: gemini-1.5-flash
+2025-11-16 18:47:17,800 - pipeline.rag_pipeline - INFO - Gemini initialized successfully (filter extraction only)
+2025-11-16 18:47:17,800 - models.embedder - INFO - Attempting to initialize Sentence Transformers embedder...
+2025-11-16 18:47:17,800 - models.embedder - INFO - Using device: cpu
+2025-11-16 18:47:17,800 - models.embedder - INFO - Loading embedding model: Qwen/Qwen3-Embedding-0.6B
+2025-11-16 18:47:17,802 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2025-11-16 18:47:29,247 - sentence_transformers.SentenceTransformer - INFO - 1 prompt is loaded, with the key: query
+2025-11-16 18:47:29,480 - models.embedder - INFO - Model loaded successfully - Dimension: 1024, Device: cpu, Max sequence length: 32768
+2025-11-16 18:47:29,687 - models.embedder - INFO - Generated embeddings for 3 queries
+2025-11-16 18:47:29,688 - models.embedder - INFO - Embedding tests passed successfully
+2025-11-16 18:47:29,688 - models.embedder - INFO - Sentence Transformers embedder initialized successfully
+2025-11-16 18:47:29,689 - pipeline.rag_pipeline - INFO - Embedder initialized successfully
+2025-11-16 18:47:29,689 - models.reranker - INFO - Attempting to initialize MiniLM Reranker...
+2025-11-16 18:47:29,690 - models.reranker - INFO - Initializing MiniLM Reranker on device: cpu
+2025-11-16 18:47:29,690 - models.reranker - INFO - Loading reranker model: cross-encoder/ms-marco-MiniLM-L-6-v2
+2025-11-16 18:47:29,690 - sentence_transformers.cross_encoder.util - WARNING - The CrossEncoder `model_name` argument was renamed and is now deprecated, please use `model_name_or_path` instead.
+2025-11-16 18:47:35,779 - models.reranker - INFO - Reranker loaded successfully - Device: cpu, Max length: 512, Batch size: 4
+2025-11-16 18:47:36,053 - models.reranker - INFO - Reranked 3 candidates in 274.0ms (batch_size=3)
+2025-11-16 18:47:36,057 - models.reranker - INFO - Reranking test passed - 3 candidates reranked in 278.0ms
+2025-11-16 18:47:36,058 - models.reranker - INFO - MiniLM Reranker initialized successfully
+2025-11-16 18:47:36,059 - pipeline.rag_pipeline - INFO - Reranker initialized successfully
+2025-11-16 18:47:36,072 - models.embedder - INFO - Attempting to initialize Sentence Transformers embedder...
+2025-11-16 18:47:36,074 - models.embedder - INFO - Using device: cpu
+2025-11-16 18:47:36,074 - models.embedder - INFO - Loading embedding model: Qwen/Qwen3-Embedding-0.6B
+2025-11-16 18:47:36,077 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2025-11-16 18:47:49,247 - sentence_transformers.SentenceTransformer - INFO - 1 prompt is loaded, with the key: query
+2025-11-16 18:47:49,874 - models.embedder - INFO - Model loaded successfully - Dimension: 1024, Device: cpu, Max sequence length: 32768
+2025-11-16 18:47:50,465 - models.embedder - INFO - Generated embeddings for 3 queries
+2025-11-16 18:47:50,470 - models.embedder - INFO - Embedding tests passed successfully
+2025-11-16 18:47:50,471 - models.embedder - INFO - Sentence Transformers embedder initialized successfully
+2025-11-16 18:47:50,476 - retrieval.retriever - INFO - Hybrid retrieval system initialized
+2025-11-16 18:47:50,477 - pipeline.rag_pipeline - INFO - Retriever initialized successfully
+2025-11-16 18:47:50,480 - models.ollama_generator - INFO - Initializing Ollama generator with gemma:2b-instruct
+2025-11-16 18:47:54,737 - models.ollama_generator - ERROR - Failed to initialize Ollama client: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x00000230044271D0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+2025-11-16 18:47:54,738 - pipeline.rag_pipeline - WARNING - Ollama generator failed, falling back to Gemini
+2025-11-16 18:47:54,742 - models.gemini_client - WARNING - Using deprecated Gemini ResponseGenerator. Consider switching to OllamaResponseGenerator
+2025-11-16 18:47:54,742 - pipeline.rag_pipeline - INFO - RAG Pipeline fully initialized and ready
+2025-11-16 18:48:28,265 - models.gemini_client - ERROR - Attempt 1 failed: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-16 18:48:28,265 - models.gemini_client - INFO - Retrying in 1 seconds...
+2025-11-16 18:48:28,403 - models.gemini_client - ERROR - Attempt 2 failed: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-16 18:48:28,404 - models.gemini_client - INFO - Retrying in 2 seconds...
+2025-11-16 18:48:28,686 - models.gemini_client - ERROR - Attempt 3 failed: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-16 18:48:28,686 - models.gemini_client - ERROR - All retry attempts failed
+2025-11-16 18:48:28,687 - models.gemini_client - ERROR - No response from Gemini for filter extraction
+2025-11-16 18:48:28,687 - retrieval.filter_manager - INFO - Updated filters - Query: 'what is this...' Active filters: {}
+2025-11-16 18:48:28,933 - retrieval.retriever - INFO - Retrieved 20 results for query 'what is this...' in 1370.1ms
+2025-11-16 18:48:33,030 - models.ollama_generator - ERROR - Response generation failed: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000023004A7A540>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+2025-11-16 18:48:33,031 - pipeline.rag_pipeline - INFO - RAG query completed - Query: 'what is this...' Results: 20 Time: 5469.2ms
+2025-11-16 18:52:04,882 - models.gemini_client - ERROR - Attempt 1 failed: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-16 18:52:04,882 - models.gemini_client - INFO - Retrying in 1 seconds...
+2025-11-16 18:52:05,002 - models.gemini_client - ERROR - Attempt 2 failed: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-16 18:52:05,002 - models.gemini_client - INFO - Retrying in 2 seconds...
+2025-11-16 18:52:05,120 - models.gemini_client - ERROR - Attempt 3 failed: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-16 18:52:05,121 - models.gemini_client - ERROR - All retry attempts failed
+2025-11-16 18:52:05,121 - models.gemini_client - ERROR - No response from Gemini for filter extraction
+2025-11-16 18:52:05,122 - retrieval.filter_manager - INFO - Updated filters - Query: 'what is this...' Active filters: {}
+2025-11-16 18:52:31,565 - pipeline.rag_pipeline - INFO - RAG query completed - Query: 'what is this...' Results: 20 Time: 27057.2ms
+2025-11-16 19:23:59,783 - datasets - INFO - TensorFlow version 2.20.0 available.
+2025-11-16 19:23:59,784 - datasets - INFO - JAX version 0.4.35 available.
+2025-11-16 19:24:02,111 - tensorflow - WARNING - From C:\Users\1aapa\AppData\Local\Programs\Python\Python312\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-11-16 19:24:02,502 - pipeline.rag_pipeline - INFO - RAG Pipeline orchestrator initialized
+2025-11-16 19:24:02,503 - pipeline.rag_pipeline - INFO - Initializing RAG Pipeline components...
+2025-11-16 19:24:02,503 - data.weaviate_setup - INFO - Connecting to Weaviate at http://localhost:8080
+2025-11-16 19:24:03,215 - data.weaviate_setup - INFO - Successfully connected to Weaviate
+2025-11-16 19:24:03,215 - pipeline.rag_pipeline - INFO - Weaviate initialized successfully
+2025-11-16 19:24:03,215 - models.gemini_client - INFO - Initialized Gemini client with model: gemini-1.5-flash-latest
+2025-11-16 19:24:03,215 - pipeline.rag_pipeline - INFO - Gemini initialized successfully (filter extraction only)
+2025-11-16 19:24:03,216 - models.embedder - INFO - Attempting to initialize Sentence Transformers embedder...
+2025-11-16 19:24:03,216 - models.embedder - INFO - Using device: cpu
+2025-11-16 19:24:03,216 - models.embedder - INFO - Loading embedding model: Qwen/Qwen3-Embedding-0.6B
+2025-11-16 19:24:03,217 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2025-11-16 19:24:12,594 - sentence_transformers.SentenceTransformer - INFO - 1 prompt is loaded, with the key: query
+2025-11-16 19:24:12,794 - models.embedder - INFO - Model loaded successfully - Dimension: 1024, Device: cpu, Max sequence length: 32768
+2025-11-16 19:24:13,021 - models.embedder - INFO - Generated embeddings for 3 queries
+2025-11-16 19:24:13,022 - models.embedder - INFO - Embedding tests passed successfully
+2025-11-16 19:24:13,022 - models.embedder - INFO - Sentence Transformers embedder initialized successfully
+2025-11-16 19:24:13,022 - pipeline.rag_pipeline - INFO - Embedder initialized successfully
+2025-11-16 19:24:13,022 - models.reranker - INFO - Attempting to initialize MiniLM Reranker...
+2025-11-16 19:24:13,023 - models.reranker - INFO - Initializing MiniLM Reranker on device: cpu
+2025-11-16 19:24:13,023 - models.reranker - INFO - Loading reranker model: cross-encoder/ms-marco-MiniLM-L-6-v2
+2025-11-16 19:24:13,023 - sentence_transformers.cross_encoder.util - WARNING - The CrossEncoder `model_name` argument was renamed and is now deprecated, please use `model_name_or_path` instead.
+2025-11-16 19:24:17,731 - models.reranker - INFO - Reranker loaded successfully - Device: cpu, Max length: 512, Batch size: 4
+2025-11-16 19:24:17,844 - models.reranker - INFO - Reranked 3 candidates in 111.3ms (batch_size=3)
+2025-11-16 19:24:17,844 - models.reranker - INFO - Reranking test passed - 3 candidates reranked in 111.3ms
+2025-11-16 19:24:17,844 - models.reranker - INFO - MiniLM Reranker initialized successfully
+2025-11-16 19:24:17,844 - pipeline.rag_pipeline - INFO - Reranker initialized successfully
+2025-11-16 19:24:17,845 - models.embedder - INFO - Attempting to initialize Sentence Transformers embedder...
+2025-11-16 19:24:17,845 - models.embedder - INFO - Using device: cpu
+2025-11-16 19:24:17,845 - models.embedder - INFO - Loading embedding model: Qwen/Qwen3-Embedding-0.6B
+2025-11-16 19:24:17,847 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2025-11-16 19:24:28,526 - sentence_transformers.SentenceTransformer - INFO - 1 prompt is loaded, with the key: query
+2025-11-16 19:24:28,731 - models.embedder - INFO - Model loaded successfully - Dimension: 1024, Device: cpu, Max sequence length: 32768
+2025-11-16 19:24:29,042 - models.embedder - INFO - Generated embeddings for 3 queries
+2025-11-16 19:24:29,044 - models.embedder - INFO - Embedding tests passed successfully
+2025-11-16 19:24:29,044 - models.embedder - INFO - Sentence Transformers embedder initialized successfully
+2025-11-16 19:24:29,045 - retrieval.retriever - INFO - Hybrid retrieval system initialized
+2025-11-16 19:24:29,046 - pipeline.rag_pipeline - INFO - Retriever initialized successfully
+2025-11-16 19:24:29,046 - models.ollama_generator - INFO - Initializing Ollama generator with gemma:2b-instruct
+2025-11-16 19:24:37,750 - models.ollama_generator - INFO - LangChain Ollama client initialized successfully
+2025-11-16 19:24:37,750 - pipeline.rag_pipeline - INFO - Ollama generator initialized successfully
+2025-11-16 19:24:37,751 - pipeline.rag_pipeline - INFO - RAG Pipeline fully initialized and ready
+2025-11-16 19:34:58,540 - models.gemini_client - ERROR - Attempt 1 failed: 404 models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-16 19:34:58,540 - models.gemini_client - INFO - Retrying in 1 seconds...
+2025-11-16 19:34:59,682 - models.gemini_client - ERROR - Attempt 2 failed: 404 models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-16 19:34:59,683 - models.gemini_client - INFO - Retrying in 2 seconds...
+2025-11-16 19:35:01,812 - models.gemini_client - ERROR - Attempt 3 failed: 404 models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-16 19:35:01,812 - models.gemini_client - ERROR - All retry attempts failed
+2025-11-16 19:35:01,812 - models.gemini_client - ERROR - No response from Gemini for filter extraction
+2025-11-16 19:35:01,814 - retrieval.filter_manager - INFO - Updated filters - Query: 'what is this?...' Active filters: {}
+2025-11-16 19:35:02,115 - retrieval.retriever - INFO - Retrieved 20 results for query 'what is this?...' in 4627.7ms
+2025-11-16 19:35:13,424 - pipeline.rag_pipeline - INFO - RAG query completed - Query: 'what is this?...' Results: 20 Time: 15937.1ms
+2025-11-16 19:51:28,407 - models.gemini_client - ERROR - Attempt 1 failed: 404 models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-16 19:51:28,408 - models.gemini_client - INFO - Retrying in 1 seconds...
+2025-11-16 19:51:29,546 - models.gemini_client - ERROR - Attempt 2 failed: 404 models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-16 19:51:29,546 - models.gemini_client - INFO - Retrying in 2 seconds...
+2025-11-16 19:51:31,676 - models.gemini_client - ERROR - Attempt 3 failed: 404 models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-16 19:51:31,677 - models.gemini_client - ERROR - All retry attempts failed
+2025-11-16 19:51:31,677 - models.gemini_client - ERROR - No response from Gemini for filter extraction
+2025-11-16 19:51:31,677 - retrieval.filter_manager - INFO - Updated filters - Query: 'python main.py...' Active filters: {}
+2025-11-16 19:51:31,861 - retrieval.retriever - INFO - Retrieved 20 results for query 'python main.py...' in 3907.7ms
+2025-11-16 19:51:42,346 - pipeline.rag_pipeline - INFO - RAG query completed - Query: 'python main.py...' Results: 20 Time: 14392.0ms
+2025-11-16 20:07:39,613 - datasets - INFO - TensorFlow version 2.20.0 available.
+2025-11-16 20:07:39,614 - datasets - INFO - JAX version 0.4.35 available.
+2025-11-16 20:07:44,719 - tensorflow - WARNING - From C:\Users\1aapa\AppData\Local\Programs\Python\Python312\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-11-16 20:07:45,169 - pipeline.rag_pipeline - INFO - RAG Pipeline orchestrator initialized
+2025-11-16 20:07:45,169 - pipeline.rag_pipeline - INFO - Initializing RAG Pipeline components...
+2025-11-16 20:07:45,169 - data.weaviate_setup - INFO - Connecting to Weaviate at http://localhost:8080
+2025-11-16 20:07:45,933 - data.weaviate_setup - INFO - Successfully connected to Weaviate
+2025-11-16 20:07:45,934 - pipeline.rag_pipeline - INFO - Weaviate initialized successfully
+2025-11-16 20:07:45,934 - models.gemini_client - INFO - Initialized Gemini client with model: gemini-1.5-flash-latest
+2025-11-16 20:07:45,934 - pipeline.rag_pipeline - INFO - Gemini initialized successfully (filter extraction only)
+2025-11-16 20:07:45,935 - models.embedder - INFO - Attempting to initialize Sentence Transformers embedder...
+2025-11-16 20:07:45,935 - models.embedder - INFO - Using device: cpu
+2025-11-16 20:07:45,935 - models.embedder - INFO - Loading embedding model: Qwen/Qwen3-Embedding-0.6B
+2025-11-16 20:07:45,939 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2025-11-16 20:08:07,720 - datasets - INFO - TensorFlow version 2.20.0 available.
+2025-11-16 20:08:07,721 - datasets - INFO - JAX version 0.4.35 available.
+2025-11-16 20:08:09,964 - tensorflow - WARNING - From C:\Users\1aapa\AppData\Local\Programs\Python\Python312\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-11-16 20:08:10,293 - pipeline.rag_pipeline - INFO - RAG Pipeline orchestrator initialized
+2025-11-16 20:08:10,293 - pipeline.rag_pipeline - INFO - Initializing RAG Pipeline components...
+2025-11-16 20:08:10,295 - data.weaviate_setup - INFO - Connecting to Weaviate at http://localhost:8080
+2025-11-16 20:08:10,989 - data.weaviate_setup - INFO - Successfully connected to Weaviate
+2025-11-16 20:08:10,989 - pipeline.rag_pipeline - INFO - Weaviate initialized successfully
+2025-11-16 20:08:10,989 - models.gemini_client - INFO - Initialized Gemini client with model: gemini-1.5-flash-latest
+2025-11-16 20:08:10,990 - pipeline.rag_pipeline - INFO - Gemini initialized successfully (filter extraction only)
+2025-11-16 20:08:10,990 - models.embedder - INFO - Attempting to initialize Sentence Transformers embedder...
+2025-11-16 20:08:10,990 - models.embedder - INFO - Using device: cpu
+2025-11-16 20:08:10,990 - models.embedder - INFO - Loading embedding model: Qwen/Qwen3-Embedding-0.6B
+2025-11-16 20:08:10,993 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2025-11-16 20:08:22,826 - sentence_transformers.SentenceTransformer - INFO - 1 prompt is loaded, with the key: query
+2025-11-16 20:08:22,992 - models.embedder - INFO - Model loaded successfully - Dimension: 1024, Device: cpu, Max sequence length: 32768
+2025-11-16 20:08:23,256 - models.embedder - INFO - Generated embeddings for 3 queries
+2025-11-16 20:08:23,257 - models.embedder - INFO - Embedding tests passed successfully
+2025-11-16 20:08:23,257 - models.embedder - INFO - Sentence Transformers embedder initialized successfully
+2025-11-16 20:08:23,257 - pipeline.rag_pipeline - INFO - Embedder initialized successfully
+2025-11-16 20:08:23,257 - models.reranker - INFO - Attempting to initialize MiniLM Reranker...
+2025-11-16 20:08:23,257 - models.reranker - INFO - Initializing MiniLM Reranker on device: cpu
+2025-11-16 20:08:23,258 - models.reranker - INFO - Loading reranker model: cross-encoder/ms-marco-MiniLM-L-6-v2
+2025-11-16 20:08:23,258 - sentence_transformers.cross_encoder.util - WARNING - The CrossEncoder `model_name` argument was renamed and is now deprecated, please use `model_name_or_path` instead.
+2025-11-16 20:08:27,897 - models.reranker - INFO - Reranker loaded successfully - Device: cpu, Max length: 512, Batch size: 4
+2025-11-16 20:08:28,028 - models.reranker - INFO - Reranked 3 candidates in 129.7ms (batch_size=3)
+2025-11-16 20:08:28,029 - models.reranker - INFO - Reranking test passed - 3 candidates reranked in 130.7ms
+2025-11-16 20:08:28,029 - models.reranker - INFO - MiniLM Reranker initialized successfully
+2025-11-16 20:08:28,029 - pipeline.rag_pipeline - INFO - Reranker initialized successfully
+2025-11-16 20:08:28,030 - models.embedder - INFO - Attempting to initialize Sentence Transformers embedder...
+2025-11-16 20:08:28,030 - models.embedder - INFO - Using device: cpu
+2025-11-16 20:08:28,030 - models.embedder - INFO - Loading embedding model: Qwen/Qwen3-Embedding-0.6B
+2025-11-16 20:08:28,032 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2025-11-16 20:08:38,333 - sentence_transformers.SentenceTransformer - INFO - 1 prompt is loaded, with the key: query
+2025-11-16 20:08:38,532 - models.embedder - INFO - Model loaded successfully - Dimension: 1024, Device: cpu, Max sequence length: 32768
+2025-11-16 20:08:38,773 - models.embedder - INFO - Generated embeddings for 3 queries
+2025-11-16 20:08:38,776 - models.embedder - INFO - Embedding tests passed successfully
+2025-11-16 20:08:38,776 - models.embedder - INFO - Sentence Transformers embedder initialized successfully
+2025-11-16 20:08:38,777 - retrieval.retriever - INFO - Hybrid retrieval system initialized
+2025-11-16 20:08:38,778 - pipeline.rag_pipeline - INFO - Retriever initialized successfully
+2025-11-16 20:08:38,779 - models.ollama_generator - INFO - Initializing Ollama generator with gemma:2b-instruct
+2025-11-16 20:08:45,714 - models.ollama_generator - INFO - LangChain Ollama client initialized successfully
+2025-11-16 20:08:45,714 - pipeline.rag_pipeline - INFO - Ollama generator initialized successfully
+2025-11-16 20:08:45,714 - pipeline.rag_pipeline - INFO - RAG Pipeline fully initialized and ready
+2025-11-16 20:10:06,495 - models.gemini_client - ERROR - Attempt 1 failed: 404 models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-16 20:10:06,496 - models.gemini_client - INFO - Retrying in 1 seconds...
+2025-11-16 20:10:07,627 - models.gemini_client - ERROR - Attempt 2 failed: 404 models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-16 20:10:07,627 - models.gemini_client - INFO - Retrying in 2 seconds...
+2025-11-16 20:10:09,756 - models.gemini_client - ERROR - Attempt 3 failed: 404 models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-16 20:10:09,756 - models.gemini_client - ERROR - All retry attempts failed
+2025-11-16 20:10:09,757 - models.gemini_client - ERROR - No response from Gemini for filter extraction
+2025-11-16 20:10:09,757 - retrieval.filter_manager - INFO - Updated filters - Query: 'who is this about?...' Active filters: {}
+2025-11-16 20:10:10,028 - retrieval.retriever - INFO - Retrieved 20 results for query 'who is this about?...' in 4092.7ms
+2025-11-16 20:10:16,628 - pipeline.rag_pipeline - INFO - RAG query completed - Query: 'who is this about?...' Results: 20 Time: 10692.7ms
+2025-11-16 20:16:52,762 - datasets - INFO - TensorFlow version 2.20.0 available.
+2025-11-16 20:16:52,763 - datasets - INFO - JAX version 0.4.35 available.
+2025-11-16 20:16:55,113 - tensorflow - WARNING - From C:\Users\1aapa\AppData\Local\Programs\Python\Python312\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-11-16 20:16:55,495 - pipeline.rag_pipeline - INFO - RAG Pipeline orchestrator initialized
+2025-11-16 20:16:55,495 - pipeline.rag_pipeline - INFO - Initializing RAG Pipeline components...
+2025-11-16 20:16:55,495 - data.weaviate_setup - INFO - Connecting to Weaviate at http://localhost:8080
+2025-11-16 20:16:56,330 - data.weaviate_setup - INFO - Successfully connected to Weaviate
+2025-11-16 20:16:56,330 - pipeline.rag_pipeline - INFO - Weaviate initialized successfully
+2025-11-16 20:16:56,331 - models.gemini_client - INFO - Initialized Gemini client with model: gemini-1.5-flash-latest
+2025-11-16 20:16:56,331 - pipeline.rag_pipeline - INFO - Gemini initialized successfully (filter extraction only)
+2025-11-16 20:16:56,331 - models.embedder - INFO - Attempting to initialize Sentence Transformers embedder...
+2025-11-16 20:16:56,332 - models.embedder - INFO - Using device: cpu
+2025-11-16 20:16:56,332 - models.embedder - INFO - Loading embedding model: Qwen/Qwen3-Embedding-0.6B
+2025-11-16 20:16:56,335 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2025-11-16 20:17:07,332 - sentence_transformers.SentenceTransformer - INFO - 1 prompt is loaded, with the key: query
+2025-11-16 20:17:07,540 - models.embedder - INFO - Model loaded successfully - Dimension: 1024, Device: cpu, Max sequence length: 32768
+2025-11-16 20:17:07,770 - models.embedder - INFO - Generated embeddings for 3 queries
+2025-11-16 20:17:07,770 - models.embedder - INFO - Embedding tests passed successfully
+2025-11-16 20:17:07,770 - models.embedder - INFO - Sentence Transformers embedder initialized successfully
+2025-11-16 20:17:07,770 - pipeline.rag_pipeline - INFO - Embedder initialized successfully
+2025-11-16 20:17:07,771 - models.reranker - INFO - Attempting to initialize MiniLM Reranker...
+2025-11-16 20:17:07,771 - models.reranker - INFO - Initializing MiniLM Reranker on device: cpu
+2025-11-16 20:17:07,771 - models.reranker - INFO - Loading reranker model: cross-encoder/ms-marco-MiniLM-L-6-v2
+2025-11-16 20:17:07,771 - sentence_transformers.cross_encoder.util - WARNING - The CrossEncoder `model_name` argument was renamed and is now deprecated, please use `model_name_or_path` instead.
+2025-11-16 20:17:11,716 - models.reranker - INFO - Reranker loaded successfully - Device: cpu, Max length: 512, Batch size: 4
+2025-11-16 20:17:11,828 - models.reranker - INFO - Reranked 3 candidates in 112.7ms (batch_size=3)
+2025-11-16 20:17:11,828 - models.reranker - INFO - Reranking test passed - 3 candidates reranked in 112.7ms
+2025-11-16 20:17:11,828 - models.reranker - INFO - MiniLM Reranker initialized successfully
+2025-11-16 20:17:11,828 - pipeline.rag_pipeline - INFO - Reranker initialized successfully
+2025-11-16 20:17:11,828 - models.embedder - INFO - Attempting to initialize Sentence Transformers embedder...
+2025-11-16 20:17:11,829 - models.embedder - INFO - Using device: cpu
+2025-11-16 20:17:11,829 - models.embedder - INFO - Loading embedding model: Qwen/Qwen3-Embedding-0.6B
+2025-11-16 20:17:11,829 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2025-11-16 20:17:22,399 - sentence_transformers.SentenceTransformer - INFO - 1 prompt is loaded, with the key: query
+2025-11-16 20:17:22,522 - models.embedder - INFO - Model loaded successfully - Dimension: 1024, Device: cpu, Max sequence length: 32768
+2025-11-16 20:17:22,755 - models.embedder - INFO - Generated embeddings for 3 queries
+2025-11-16 20:17:22,755 - models.embedder - INFO - Embedding tests passed successfully
+2025-11-16 20:17:22,755 - models.embedder - INFO - Sentence Transformers embedder initialized successfully
+2025-11-16 20:17:22,756 - retrieval.retriever - INFO - Hybrid retrieval system initialized
+2025-11-16 20:17:22,756 - pipeline.rag_pipeline - INFO - Retriever initialized successfully
+2025-11-16 20:17:22,757 - models.ollama_generator - INFO - Initializing Ollama generator with gemma:2b-instruct
+2025-11-16 20:17:29,904 - models.ollama_generator - INFO - LangChain Ollama client initialized successfully
+2025-11-16 20:17:29,905 - pipeline.rag_pipeline - INFO - Ollama generator initialized successfully
+2025-11-16 20:17:29,905 - pipeline.rag_pipeline - INFO - RAG Pipeline fully initialized and ready
+2025-11-16 20:17:42,621 - models.gemini_client - ERROR - Attempt 1 failed: 404 models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-16 20:17:42,621 - models.gemini_client - INFO - Retrying in 1 seconds...
+2025-11-16 20:17:43,759 - models.gemini_client - ERROR - Attempt 2 failed: 404 models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-16 20:17:43,759 - models.gemini_client - INFO - Retrying in 2 seconds...
+2025-11-16 20:17:45,891 - models.gemini_client - ERROR - Attempt 3 failed: 404 models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-16 20:17:45,891 - models.gemini_client - ERROR - All retry attempts failed
+2025-11-16 20:17:45,892 - models.gemini_client - ERROR - No response from Gemini for filter extraction
+2025-11-16 20:17:45,892 - retrieval.filter_manager - INFO - Updated filters - Query: 'hello...' Active filters: {}
+2025-11-16 20:17:46,039 - retrieval.retriever - INFO - Retrieved 0 results for query 'hello...' in 4047.6ms
+2025-11-16 20:17:49,267 - pipeline.rag_pipeline - INFO - RAG query completed - Query: 'hello...' Results: 0 Time: 7276.3ms
+2025-11-16 20:18:08,581 - models.gemini_client - ERROR - Attempt 1 failed: 404 models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-16 20:18:08,581 - models.gemini_client - INFO - Retrying in 1 seconds...
+2025-11-16 20:18:09,705 - models.gemini_client - ERROR - Attempt 2 failed: 404 models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-16 20:18:09,706 - models.gemini_client - INFO - Retrying in 2 seconds...
+2025-11-16 20:18:11,835 - models.gemini_client - ERROR - Attempt 3 failed: 404 models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-16 20:18:11,836 - models.gemini_client - ERROR - All retry attempts failed
+2025-11-16 20:18:11,836 - models.gemini_client - ERROR - No response from Gemini for filter extraction
+2025-11-16 20:18:11,836 - retrieval.filter_manager - INFO - Updated filters - Query: 'what is the politician name?...' Active filters: {}
+2025-11-16 20:18:12,026 - retrieval.retriever - INFO - Retrieved 20 results for query 'what is the politician name?...' in 3570.3ms
+2025-11-16 20:18:17,199 - pipeline.rag_pipeline - INFO - RAG query completed - Query: 'what is the politician name?...' Results: 20 Time: 8742.6ms
+2025-11-16 20:23:47,275 - datasets - INFO - TensorFlow version 2.20.0 available.
+2025-11-16 20:23:47,277 - datasets - INFO - JAX version 0.4.35 available.
+2025-11-16 20:23:49,572 - tensorflow - WARNING - From C:\Users\1aapa\AppData\Local\Programs\Python\Python312\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-11-16 20:23:49,939 - pipeline.rag_pipeline - INFO - RAG Pipeline orchestrator initialized
+2025-11-16 20:23:49,939 - pipeline.rag_pipeline - INFO - Initializing RAG Pipeline components...
+2025-11-16 20:23:49,939 - data.weaviate_setup - INFO - Connecting to Weaviate at http://localhost:8080
+2025-11-16 20:23:50,593 - data.weaviate_setup - INFO - Successfully connected to Weaviate
+2025-11-16 20:23:50,595 - pipeline.rag_pipeline - INFO - Weaviate initialized successfully
+2025-11-16 20:23:50,596 - models.gemini_client - INFO - Initialized Gemini client with model: models/gemini-flash-latest
+2025-11-16 20:23:50,596 - pipeline.rag_pipeline - INFO - Gemini initialized successfully (filter extraction only)
+2025-11-16 20:23:50,596 - models.embedder - INFO - Attempting to initialize Sentence Transformers embedder...
+2025-11-16 20:23:50,597 - models.embedder - INFO - Using device: cpu
+2025-11-16 20:23:50,597 - models.embedder - INFO - Loading embedding model: Qwen/Qwen3-Embedding-0.6B
+2025-11-16 20:23:50,599 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2025-11-16 20:24:04,308 - sentence_transformers.SentenceTransformer - INFO - 1 prompt is loaded, with the key: query
+2025-11-16 20:24:04,449 - models.embedder - INFO - Model loaded successfully - Dimension: 1024, Device: cpu, Max sequence length: 32768
+2025-11-16 20:24:04,677 - models.embedder - INFO - Generated embeddings for 3 queries
+2025-11-16 20:24:04,678 - models.embedder - INFO - Embedding tests passed successfully
+2025-11-16 20:24:04,678 - models.embedder - INFO - Sentence Transformers embedder initialized successfully
+2025-11-16 20:24:04,678 - pipeline.rag_pipeline - INFO - Embedder initialized successfully
+2025-11-16 20:24:04,678 - models.reranker - INFO - Attempting to initialize MiniLM Reranker...
+2025-11-16 20:24:04,678 - models.reranker - INFO - Initializing MiniLM Reranker on device: cpu
+2025-11-16 20:24:04,678 - models.reranker - INFO - Loading reranker model: cross-encoder/ms-marco-MiniLM-L-6-v2
+2025-11-16 20:24:04,678 - sentence_transformers.cross_encoder.util - WARNING - The CrossEncoder `model_name` argument was renamed and is now deprecated, please use `model_name_or_path` instead.
+2025-11-16 20:24:11,509 - models.reranker - INFO - Reranker loaded successfully - Device: cpu, Max length: 512, Batch size: 4
+2025-11-16 20:24:11,585 - models.reranker - INFO - Reranked 3 candidates in 73.6ms (batch_size=3)
+2025-11-16 20:24:11,585 - models.reranker - INFO - Reranking test passed - 3 candidates reranked in 75.2ms
+2025-11-16 20:24:11,585 - models.reranker - INFO - MiniLM Reranker initialized successfully
+2025-11-16 20:24:11,585 - pipeline.rag_pipeline - INFO - Reranker initialized successfully
+2025-11-16 20:24:11,586 - models.embedder - INFO - Attempting to initialize Sentence Transformers embedder...
+2025-11-16 20:24:11,586 - models.embedder - INFO - Using device: cpu
+2025-11-16 20:24:11,586 - models.embedder - INFO - Loading embedding model: Qwen/Qwen3-Embedding-0.6B
+2025-11-16 20:24:11,588 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2025-11-16 20:24:21,472 - sentence_transformers.SentenceTransformer - INFO - 1 prompt is loaded, with the key: query
+2025-11-16 20:24:21,603 - models.embedder - INFO - Model loaded successfully - Dimension: 1024, Device: cpu, Max sequence length: 32768
+2025-11-16 20:24:21,873 - models.embedder - INFO - Generated embeddings for 3 queries
+2025-11-16 20:24:21,875 - models.embedder - INFO - Embedding tests passed successfully
+2025-11-16 20:24:21,875 - models.embedder - INFO - Sentence Transformers embedder initialized successfully
+2025-11-16 20:24:21,875 - retrieval.retriever - INFO - Hybrid retrieval system initialized
+2025-11-16 20:24:21,875 - pipeline.rag_pipeline - INFO - Retriever initialized successfully
+2025-11-16 20:24:21,876 - models.ollama_generator - INFO - Initializing Ollama generator with gemma:2b-instruct
+2025-11-16 20:24:28,292 - models.ollama_generator - INFO - LangChain Ollama client initialized successfully
+2025-11-16 20:24:28,292 - pipeline.rag_pipeline - INFO - Ollama generator initialized successfully
+2025-11-16 20:24:28,293 - pipeline.rag_pipeline - INFO - RAG Pipeline fully initialized and ready
+2025-11-16 20:25:33,516 - models.gemini_client - INFO - Filter extraction - Query: 'who is this about?...' Raw: {} Validated: {}
+2025-11-16 20:25:33,516 - retrieval.filter_manager - INFO - Updated filters - Query: 'who is this about?...' Active filters: {}
+2025-11-16 20:25:33,705 - retrieval.retriever - INFO - Retrieved 20 results for query 'who is this about?...' in 3011.5ms
+2025-11-16 20:25:41,232 - pipeline.rag_pipeline - INFO - RAG query completed - Query: 'who is this about?...' Results: 20 Time: 10539.4ms
+2025-11-16 20:28:10,594 - models.gemini_client - INFO - Filter extraction - Query: 'whhat is thos aboyt...' Raw: {} Validated: {}
+2025-11-16 20:28:10,595 - retrieval.filter_manager - INFO - Updated filters - Query: 'whhat is thos aboyt...' Active filters: {}
+2025-11-16 20:28:10,711 - retrieval.retriever - INFO - Retrieved 0 results for query 'whhat is thos aboyt...' in 2471.2ms
+2025-11-16 20:28:13,760 - pipeline.rag_pipeline - INFO - RAG query completed - Query: 'whhat is thos aboyt...' Results: 0 Time: 5520.0ms
